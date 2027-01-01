@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STPORA | Lasting relationships for established adults</title>
+<meta name="description" content="STPORA is a dating community for mature, established adults who are looking for a lasting relationship.">
+<meta name="theme-color" content="#23142B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="STPORA">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323142B'/%3E%3Ccircle cx='25' cy='32' r='14' fill='none' stroke='%23E9B7C3' stroke-width='4'/%3E%3Ccircle cx='39' cy='32' r='14' fill='none' stroke='%23D6AE62' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F1F3; --card:#fff; --ink:#23142B; --muted:#594C5F; --line:#E5DBE3;
+  --wine:#7B1E3C; --wine-d:#5C142C; --blush:#F4DFE4; --rose:#E9B7C3;
+  --sage:#2D6A5E; --sage-l:#DDECE7; --brass:#9A6E22; --brass-l:#F6EBD3; --gold:#D6AE62;
+  --danger:#A3262B;
+  --serif:'Gloock',Georgia,'Times New Roman',serif;
+  --sans:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --shadow:0 1px 2px rgba(35,20,43,.06),0 12px 32px -12px rgba(35,20,43,.22);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,.btn,.rail,.chip,.tag,.appbar,.rnd{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.appbar{display:none}
+.stamp{position:absolute;top:1.25rem;padding:.3rem .9rem;border:3px solid;border-radius:12px;font-weight:700;font-size:1.4rem;opacity:0;background:rgba(255,255,255,.9);pointer-events:none;z-index:2}
+.stamp.yes{left:1rem;color:var(--sage);transform:rotate(-10deg)} .stamp.no{right:1rem;color:var(--wine);transform:rotate(10deg)}
+.dcard{touch-action:pan-y;will-change:transform}
+.view{animation:viewin .18s ease-out}
+@keyframes viewin{from{opacity:.4}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+svg.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.muted{color:var(--muted)} .small{font-size:.875rem} .center{text-align:center}
+.row{display:flex;align-items:center;gap:.75rem} .wrap{flex-wrap:wrap} .between{justify-content:space-between} .grow{flex:1;min-width:0}
+.stack>*+*{margin-top:1rem}
+
+/* buttons, inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid transparent;border-radius:999px;background:var(--wine);color:#fff;padding:.75rem 1.4rem;font-weight:600;text-decoration:none;transition:background .15s,transform .1s}
+.btn:hover{background:var(--wine-d)} .btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)} .btn.ghost:hover{background:#fff;border-color:var(--ink)}
+.btn.light{background:#fff;color:var(--ink)} .btn.light:hover{background:var(--blush)}
+.btn.gold{background:var(--ink);color:var(--gold)} .btn.gold:hover{background:#000}
+.btn.danger{background:transparent;color:var(--danger);border-color:#E7C5C6} .btn.danger:hover{background:#FBEDED}
+.btn.sm{padding:.45rem .9rem;font-size:.875rem} .btn.block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.link{background:none;border:0;padding:0;color:var(--wine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+label.f{display:block;font-weight:600;font-size:.9rem}
+label.f>span{display:block;margin-bottom:.35rem}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 3px var(--blush)}
+textarea{min-height:96px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .85rem;font-size:.9rem}
+button.chip.on,.chip.shared{background:var(--sage-l);border-color:var(--sage);color:var(--sage);font-weight:600}
+.chip.pref{display:inline-flex;align-items:center;gap:.35rem;background:var(--blush);border-color:var(--rose);color:var(--wine);font-weight:600} .chip.pref svg{width:1em;height:1em}
+.tag{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.15rem .6rem;font-size:.78rem;font-weight:600;background:var(--blush);color:var(--wine)}
+.tag.ok{background:var(--sage-l);color:var(--sage)} .tag.gold{background:var(--brass-l);color:var(--brass)} .tag.grey{background:#EEE8ED;color:var(--muted)} .tag.bad{background:#FBE4E4;color:var(--danger)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem}
+.err{color:var(--danger);font-weight:600;font-size:.9rem;min-height:1.3em}
+
+/* logo */
+.logo{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--serif);font-size:1.35rem;letter-spacing:.14em;text-decoration:none}
+.logo svg{width:38px;height:26px}
+
+/* landing */
+.land-top{background:var(--ink);color:#F6EEF2;position:relative;overflow:hidden}
+.land-top .rings{position:absolute;right:-12%;top:-10%;width:min(900px,90vw);opacity:.5;pointer-events:none}
+.nav{position:relative;display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:0 auto;padding:1.25rem 1.5rem}
+.nav .btn.ghost{color:#fff;border-color:rgba(255,255,255,.3)} .nav .btn.ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.hero{position:relative;max-width:1160px;margin:0 auto;padding:4rem 1.5rem 5.5rem;display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.9rem);line-height:1.02}
+.hero p.lead{font-size:1.2rem;max-width:34rem;color:#D9CBD6;margin:1.5rem 0 2rem}
+.hero-cta{display:flex;gap:.75rem;flex-wrap:wrap} .hero-cta .btn.ghost{color:#fff;border-color:rgba(255,255,255,.32)} .hero-cta .btn.ghost:hover{background:rgba(255,255,255,.1);border-color:#fff} .hero-cta .mob,.stickycta,.authbar{display:none}
+.hero .fine{margin-top:1.25rem;color:#B9A8B6;font-size:.9rem}
+.sample{background:#fff;color:var(--ink);border-radius:26px;padding:.9rem;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);max-width:360px;justify-self:end;transform:rotate(1.5deg)}
+.sample .ph{aspect-ratio:5/4;border-radius:18px}
+.sample .in{padding:1rem .6rem .4rem}
+.section{max-width:1160px;margin:0 auto;padding:5rem 1.5rem}
+.section h2{font-size:clamp(1.9rem,3.6vw,2.8rem);max-width:22ch}
+.section .intro{max-width:38rem;color:var(--muted);margin-top:1rem;font-size:1.08rem}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:3rem}
+.three h3{font-size:1.4rem;margin:.9rem 0 .5rem}
+.three .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--wine)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
+.steps li{counter-increment:s;padding:1.5rem 1.5rem 0 0}
+.steps li::before{content:counter(s);font-family:var(--serif);font-size:2.4rem;color:var(--wine);display:block;margin-bottom:.4rem}
+.steps b{display:block;font-size:1.05rem;margin-bottom:.3rem}
+.band{background:#fff;border-block:1px solid var(--line)}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+.pack{border:1px solid var(--line);border-radius:18px;padding:1.25rem;background:var(--paper);text-align:left}
+.pack .n{font-family:var(--serif);font-size:2rem;line-height:1}
+.pack.pick{cursor:pointer;background:#fff;transition:border-color .15s,box-shadow .15s} .pack.pick:hover{border-color:var(--wine);box-shadow:var(--shadow)}
+.safety{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.safety ul{margin:0;padding:0;list-style:none} .safety li{display:flex;gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--line)} .safety li svg{color:var(--sage);margin-top:.15rem}
+footer.foot{background:var(--ink);color:#B9A8B6;padding:3rem 1.5rem;font-size:.9rem}
+footer.foot .in{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer.foot .logo{color:#fff}
+
+/* auth */
+.auth{min-height:100vh;display:grid;grid-template-columns:1fr 1.1fr}
+.auth .side{background:var(--ink);color:#F6EEF2;padding:2.5rem;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.auth .side .rings{position:absolute;left:-20%;bottom:-25%;width:140%;opacity:.55}
+.auth .side h2{font-size:clamp(2rem,3.4vw,3rem);position:relative;max-width:14ch}
+.auth .main{padding:2.5rem 1.5rem;display:grid;place-items:center}
+.auth form,.auth .box{width:100%;max-width:440px}
+.auth h1{font-size:2.2rem;margin-bottom:.4rem}
+.progress{display:flex;gap:.4rem;margin:1.25rem 0 1.75rem} .progress i{flex:1;height:4px;border-radius:4px;background:var(--line)} .progress i.on{background:var(--wine)}
+.demo-box{border:1px dashed var(--muted);border-radius:16px;padding:1rem;margin-top:1.75rem}
+
+/* app shell */
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.rail{background:var(--ink);color:#EADFE8;padding:1.5rem 1rem;display:flex;flex-direction:column;gap:.25rem;position:sticky;top:0;height:100vh}
+.rail .logo{color:#fff;padding:.25rem .75rem 1.5rem}
+.rail a.n{display:flex;align-items:center;gap:.8rem;padding:.7rem .85rem;border-radius:12px;text-decoration:none;color:#CDBECB;font-weight:500}
+.rail a.n:hover{background:rgba(255,255,255,.07);color:#fff}
+.rail a.n.on{background:#fff;color:var(--ink);font-weight:600}
+.rail .badge{margin-left:auto;background:var(--rose);color:var(--ink);border-radius:999px;font-size:.75rem;font-weight:700;padding:0 .5rem;min-width:1.4rem;text-align:center}
+.rail .bottom{margin-top:auto;padding:.75rem;font-size:.85rem;color:#B9A8B6}
+.rail .who{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;color:#fff}
+.rail .who .ph{width:36px;height:36px;border-radius:50%}
+.view{padding:2rem clamp(1rem,4vw,3rem) 6rem;min-width:0}
+.view>header{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.75rem}
+.view>header h1{font-size:clamp(1.8rem,3vw,2.4rem)}
+.pill{display:inline-flex;align-items:center;gap:.4rem;background:var(--brass-l);color:var(--brass);border:1px solid #E6D3A8;border-radius:999px;padding:.4rem .9rem;font-weight:700;text-decoration:none}
+.banner{background:var(--brass-l);border-bottom:1px solid #E6D3A8;color:#5F4412;padding:.6rem 1rem;text-align:center;font-size:.92rem;font-weight:500}
+
+/* photos */
+.ph{background-size:cover;background-position:center;position:relative;overflow:hidden;background-color:var(--blush);flex:none}
+.ph.gen{background:linear-gradient(155deg,hsl(var(--h) 46% 80%),hsl(calc(var(--h) + 36) 38% 52%))}
+.ph.gen svg{position:absolute;inset:0;width:100%;height:100%}
+.ph.gen span{position:absolute;left:8%;top:5%;font-family:var(--serif);font-size:clamp(1rem,22cqw,4rem);color:rgba(255,255,255,.9);line-height:1}
+.ph{container-type:inline-size}
+.ph.blur>*{filter:blur(9px)} .ph.blur{filter:blur(9px) saturate(.8)}
+
+/* discover */
+.discover{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:2rem;align-items:start;max-width:980px}
+.dcard{background:#fff;border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.dcard .ph{aspect-ratio:4/5;width:100%}
+.dcard .over{position:absolute;left:0;right:0;bottom:0;padding:3.5rem 1.25rem 1.1rem;background:linear-gradient(transparent,rgba(35,20,43,.82));color:#fff}
+.dcard .over h2{font-size:2rem}
+.dcard .top{position:absolute;top:.9rem;left:.9rem;right:.9rem;display:flex;gap:.4rem;flex-wrap:wrap}
+.actions{display:flex;justify-content:center;align-items:center;gap:1rem;padding:1rem}
+.rnd{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:1.2rem;transition:transform .12s,background .15s,color .15s}
+.rnd:hover{transform:translateY(-2px)} .rnd.sm{width:46px;height:46px;font-size:1rem;color:var(--muted)}
+.rnd.pass:hover{background:var(--ink);color:#fff} .rnd.sup{color:var(--brass)} .rnd.sup:hover{background:var(--brass-l)}
+.rnd.like{width:68px;height:68px;background:var(--wine);color:#fff;border-color:var(--wine);font-size:1.45rem} .rnd.like:hover{background:var(--wine-d)}
+.detail>*+*{margin-top:1rem}
+.compat{display:flex;gap:1rem;align-items:center}
+.compat svg{width:92px;height:60px;flex:none}
+.compat .pct{font-family:var(--serif);font-size:1.6rem;line-height:1}
+.prompt{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.25rem 1.25rem 1rem;position:relative}
+.prompt .q{font-size:.9rem;color:var(--muted);font-weight:600}
+.prompt .a{font-family:var(--serif);font-size:1.35rem;line-height:1.25;margin:.35rem 3rem .25rem 0}
+.prompt .rnd{position:absolute;right:.9rem;bottom:.9rem;width:42px;height:42px;font-size:1rem;color:var(--wine)}
+.swipe-out-l{animation:outl .28s ease-in forwards} .swipe-out-r{animation:outr .28s ease-in forwards}
+@keyframes outl{to{transform:translateX(-60px) rotate(-5deg);opacity:0}} @keyframes outr{to{transform:translateX(60px) rotate(5deg);opacity:0}}
+.empty{text-align:center;padding:3.5rem 1.5rem;border:1px dashed var(--muted);border-radius:22px;max-width:520px}
+.empty h2{font-size:1.6rem;margin-bottom:.5rem} .empty .btn{margin-top:1.25rem}
+
+/* grids */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
+.person{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.person .ph{aspect-ratio:1;width:100%} .person .in{padding:.8rem .9rem 1rem}
+.person .row{gap:.4rem;margin-top:.6rem}
+
+/* chat */
+.mlist a{display:flex;gap:.9rem;align-items:center;padding:.9rem;border-radius:16px;text-decoration:none;background:#fff;border:1px solid var(--line);margin-bottom:.6rem}
+.mlist a:hover{border-color:var(--ink)} .mlist .ph{width:56px;height:56px;border-radius:50%}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--wine);flex:none}
+.chat{max-width:720px;background:#fff;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;height:calc(100vh - 8rem);min-height:420px}
+.chat .head{display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;border-bottom:1px solid var(--line)} .chat .head .ph{width:44px;height:44px;border-radius:50%}
+.chat .msgs{flex:1;overflow:auto;padding:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.msg{max-width:78%;padding:.6rem .95rem;border-radius:18px;background:var(--paper);align-self:flex-start;border-bottom-left-radius:6px;white-space:pre-wrap;word-wrap:break-word}
+.msg.me{align-self:flex-end;background:var(--wine);color:#fff;border-radius:18px;border-bottom-right-radius:6px}
+.seen{align-self:flex-end;font-size:.75rem;color:var(--muted)}
+.chat form{display:flex;gap:.6rem;padding:.8rem;border-top:1px solid var(--line)}
+.ice{display:flex;gap:.5rem;overflow:auto;padding:.6rem .8rem 0} .ice button{white-space:nowrap}
+
+/* credits */
+.balance{background:var(--ink);color:#fff;border-radius:24px;padding:2rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;position:relative;overflow:hidden}
+.balance .num{font-family:var(--serif);font-size:3.6rem;line-height:1;color:var(--gold)}
+.balance .rings{position:absolute;right:-40px;top:-60px;width:320px;opacity:.35}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.feat .card{display:flex;flex-direction:column;gap:.6rem;padding:1.25rem}
+.feat .card h3{font-size:1.25rem} .feat .card .btn{margin-top:auto;align-self:flex-start}
+.feat .ico{width:42px;height:42px;border-radius:50%;background:var(--brass-l);color:var(--brass);display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;font-weight:600;color:var(--muted);padding:.6rem .75rem;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:.65rem .75rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.tablewrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px}
+.plus{color:var(--sage);font-weight:700} .minus{color:var(--wine);font-weight:700}
+
+/* profile */
+.profile{display:grid;grid-template-columns:300px minmax(0,1fr);gap:2rem;max-width:960px;align-items:start}
+.profile .ph.big{width:100%;aspect-ratio:4/5;border-radius:22px}
+
+/* admin */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.25rem}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.1}
+.bars{display:flex;align-items:flex-end;gap:.75rem;height:150px;margin-top:1rem}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.3rem;height:100%;font-size:.8rem;color:var(--muted)}
+.bars i{display:block;width:100%;max-width:46px;background:var(--wine);border-radius:6px 6px 2px 2px;min-height:3px}
+.uavatar{width:34px;height:34px;border-radius:50%}
+
+/* modal, toast */
+.modal{position:fixed;inset:0;background:rgba(35,20,43,.6);display:none;place-items:center;padding:1rem;z-index:50;overflow:auto}
+.modal.open{display:grid}
+.modal .sheet{background:var(--paper);border-radius:24px;padding:1.75rem;width:100%;max-width:520px;max-height:calc(100vh - 2rem);overflow:auto;animation:pop .18s ease-out}
+.modal .sheet.wide{max-width:720px}
+.modal h2{font-size:1.7rem;margin-bottom:.5rem}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+.matchart{position:relative;width:260px;height:170px;margin:0 auto 1rem}
+.matchart .ph{position:absolute;top:10px;width:150px;height:150px;border-radius:50%;border:4px solid var(--paper)}
+.matchart .ph:first-child{left:0;outline:3px solid var(--rose)} .matchart .ph:last-child{right:0;outline:3px solid var(--gold)}
+#toast{position:fixed;left:50%;bottom:5.5rem;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:2rem} .sample{justify-self:start;transform:none}
+  .three,.safety{grid-template-columns:1fr} .steps{grid-template-columns:1fr 1fr} .price-grid{grid-template-columns:1fr 1fr}
+  .auth{grid-template-columns:1fr;min-height:100dvh} .auth .side{display:none} .auth .main{align-items:start;padding-top:calc(2rem + env(safe-area-inset-top))}
+  .grid2{grid-template-columns:1fr} .discover,.profile{grid-template-columns:1fr;gap:1rem}
+  .mobile-only{display:inline-flex!important}
+  .btn{min-height:46px} .btn.sm{min-height:38px}
+  input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],select,textarea{font-size:16px;min-height:48px}
+
+
+  /* main screen on a phone: a full-height welcome screen, then roomy single-column sections */
+  .nav{padding:calc(1rem + env(safe-area-inset-top)) 1.5rem 0} .nav .btn.light{display:none} .nav .btn.ghost{border:0;padding:.5rem 0;min-height:44px;font-size:1rem}
+  .land-top .rings{right:auto;left:50%;top:-6%;width:175vw;transform:translateX(-50%);opacity:.42}
+  .hero{display:block;padding:0 1.5rem 3.5rem}
+  .hero-text{min-height:calc(100dvh - 64px - env(safe-area-inset-top));display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(1.75rem + env(safe-area-inset-bottom))}
+  .hero h1{font-size:clamp(2.25rem,10.5vw,3rem);line-height:1.08}
+  .hero p.lead{font-size:1.08rem;line-height:1.6;margin:1.25rem 0 2.25rem}
+  .hero-cta{flex-direction:column;gap:.85rem} .hero-cta .btn{width:100%;min-height:56px;font-size:1.05rem} .hero-cta .desk{display:none} .hero-cta .mob{display:inline-flex}
+  .hero .fine{text-align:center;margin-top:1.5rem;line-height:1.5}
+  .sample{max-width:none;margin-top:1.5rem;padding:.75rem;border-radius:24px} .sample .ph{aspect-ratio:1} .sample .in{padding:1.1rem .75rem .75rem}
+  .section{padding:4rem 1.5rem} .section h2{font-size:1.95rem;line-height:1.15} .section .intro{font-size:1.05rem;margin-top:1.1rem}
+  .three{gap:0;margin-top:2rem} .three>div{display:grid;grid-template-columns:52px 1fr;column-gap:1.1rem;padding:1.6rem 0;border-top:1px solid var(--line)} .three .ico{grid-row:1/3;width:52px;height:52px} .three h3{margin:.1rem 0 .45rem;font-size:1.3rem}
+  .steps{grid-template-columns:1fr;border-top:0;margin-top:2rem} .steps li{display:grid;grid-template-columns:52px 1fr;column-gap:1.1rem;padding:1.5rem 0;border-top:1px solid var(--line)} .steps li::before{grid-row:1/3;font-size:2.2rem;line-height:1;margin:0;text-align:center} .steps b{font-size:1.12rem;margin-bottom:.4rem}
+  .safety{gap:1.5rem} .safety .btn{display:none} .safety li{padding:1.35rem 0;gap:1rem} .safety li b{display:inline-block;margin-bottom:.3rem}
+  footer.foot{padding:3rem 1.5rem calc(7rem + env(safe-area-inset-bottom))} footer.foot .in{flex-direction:column;gap:1.75rem} footer.foot .in>.row{flex-direction:column;gap:1.1rem}
+  .stickycta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:.85rem 1.5rem calc(.85rem + env(safe-area-inset-bottom));background:rgba(246,241,243,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+  .stickycta.show{transform:none} .stickycta .btn{min-height:54px;font-size:1.05rem}
+
+  /* log in and sign up */
+  .authbar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;justify-items:center;position:sticky;top:0;z-index:10;padding:calc(.5rem + env(safe-area-inset-top)) .75rem .5rem;background:var(--ink);color:#fff}
+  .authbar a:first-child{width:44px;height:44px;display:grid;place-items:center;font-size:1.2rem} .authbar .logo{font-size:1.15rem} .authbar .logo svg{width:30px;height:21px}
+  .auth{min-height:calc(100dvh - 60px)} .auth .main{padding:2rem 1.5rem calc(2.5rem + env(safe-area-inset-bottom))}
+  .auth h1{font-size:2rem;margin-bottom:.6rem} .auth form.stack>*+*{margin-top:1.25rem} .auth .btn.block,.auth .btn.grow{min-height:54px}
+  .demo-box .row{gap:.6rem}
+
+  /* logged-in screens behave like an installed app */
+  body.inapp{overscroll-behavior-y:none;background:var(--paper)}
+  .inapp .shell{display:block;min-height:100dvh}
+  .inapp .banner{margin-top:calc(54px + env(safe-area-inset-top))} .inapp .banner+.shell .view{padding-top:1rem}
+  .inapp .appbar{display:flex;align-items:center;justify-content:space-between;position:fixed;top:0;left:0;right:0;z-index:25;height:calc(54px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 1rem 0;background:rgba(246,241,243,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .inapp .appbar .logo{font-size:1.1rem;color:var(--ink)} .inapp .appbar .logo svg{width:30px;height:21px}
+  .inapp .appbar .logo svg circle:first-child{stroke:var(--wine)} .inapp .appbar .logo svg circle:last-child{stroke:var(--brass)}
+  .inapp .appbar .pill{padding:.3rem .75rem;font-size:.9rem}
+  .inapp .view{padding:calc(54px + env(safe-area-inset-top) + 1rem) 1rem calc(84px + env(safe-area-inset-bottom))}
+  .inapp .view>header{margin-bottom:1rem;align-items:center} .inapp .view>header h1{font-size:1.6rem} .inapp .view>header .pill{display:none}
+  .inapp .rail{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;align-items:stretch;gap:0;z-index:25;padding:.35rem .35rem calc(.35rem + env(safe-area-inset-bottom));background:rgba(35,20,43,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow-x:auto;scrollbar-width:none}
+  .inapp .rail::-webkit-scrollbar{display:none}
+  .inapp .rail .logo,.inapp .rail .bottom{display:none}
+  .inapp .rail a.n{flex:1;flex-direction:column;justify-content:center;gap:.1rem;font-size:.68rem;font-weight:600;padding:.4rem .3rem;min-width:64px;min-height:54px;position:relative;white-space:nowrap;border-radius:14px;color:#A999A8}
+  .inapp .rail a.n svg{width:24px;height:24px}
+  .inapp .rail a.n.on{background:transparent;color:#fff} .inapp .rail a.n.on svg{color:var(--rose);fill:rgba(233,183,195,.22)}
+  .inapp .rail a.n:active{transform:scale(.94)}
+  .inapp .rail .badge{position:absolute;top:3px;left:50%;margin:0 0 0 6px}
+  #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+
+  /* Discover fills the screen: photo, then the five buttons, details below */
+  body[data-page=discover] .view>header h1{display:none}
+  body[data-page=discover] .view>header{gap:.5rem;margin-bottom:.75rem} body[data-page=discover] .view>header>div:first-child{width:100%;font-size:.9rem} body[data-page=discover] .view>header .row{flex-wrap:nowrap;gap:.4rem;overflow-x:auto;width:100%;scrollbar-width:none} body[data-page=discover] .view>header .row>*{white-space:nowrap;flex:none}
+  .chat .head .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .chat .head .btn{flex:none}
+  .dcard{border-radius:24px} .dcard .ph{aspect-ratio:auto;height:calc(100dvh - 348px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:300px}
+  .actions{gap:.7rem;padding:.75rem .5rem} .rnd{width:54px;height:54px} .rnd.sm{width:46px;height:46px} .rnd.like{width:66px;height:66px}
+  .people{grid-template-columns:1fr 1fr;gap:.75rem}
+  .card{padding:1.15rem;border-radius:18px}
+  .balance{padding:1.5rem} .balance .num{font-size:3rem}
+  .tablewrap{border-radius:14px} th,td{padding:.55rem .6rem}
+
+  /* chat takes over the whole screen, like a messaging app */
+  body[data-page=chat] .rail,body[data-page=chat] .appbar,body[data-page=chat] .banner{display:none}
+  body[data-page=chat] .view{padding:0;animation:none}
+  body[data-page=chat] .view>p{display:none}
+  body[data-page=chat] .chat{position:fixed;inset:0;height:100dvh;max-width:none;border:0;border-radius:0;z-index:30}
+  body[data-page=chat] .chat .head{padding-top:calc(.7rem + env(safe-area-inset-top))}
+  body[data-page=chat] .chat form{padding-bottom:calc(.7rem + env(safe-area-inset-bottom))}
+  .chat .head .tag{display:none}
+
+  /* dialogs slide up from the bottom */
+  .modal{place-items:end center;padding:0}
+  .modal .sheet,.modal .sheet.wide{max-width:none;border-radius:26px 26px 0 0;padding:1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));max-height:92dvh;animation:sheet .24s cubic-bezier(.2,.8,.2,1)}
+  .modal .sheet::before{content:"";display:block;width:40px;height:5px;border-radius:5px;background:var(--line);margin:-.5rem auto 1rem}
+  @keyframes sheet{from{transform:translateY(100%)}}
+}
+.mobile-only{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   STPORA, single-file demo build.
+   All data lives in localStorage under KEY (see Store). To move to a real
+   backend later, replace Store.read / Store.write and the functions in the
+   "DATA ACTIONS" sections with API calls; the views only call those.
+   NOTE: passwords are stored in plain text here. That is fine for a demo
+   and must be replaced with server-side hashing before launch.
+   ===================================================================== */
+const KEY='stpora.v3', DAY=864e5, HOUR=36e5, MIN=6e4;
+let mem=null;
+const Store={
+  read(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):mem}catch(e){return mem}},
+  write(d){mem=d;try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e){return e&&e.name==='QuotaExceededError'?false:true}}
+};
+
+const INTENTS=['A life partner','Marriage','A long-term relationship','Taking it slow, with long-term in mind'];
+const INTERESTS=['Hiking','Cooking','Live music','Reading','Faith','Running','Travel','Gardening','Photography','Football','Rugby','Yoga','Board games','Art galleries','Dancing','Volunteering','Coffee','Wine farms','Camping','Film','Dogs','Cats','Cycling','Baking','Podcasts','Surfing','Family time','Braai'];
+const PROMPTS=['A Sunday with me looks like','I know it is going well when','The way to my heart is','Something I am still learning','In ten years I hope we are','My family would describe me as','A small thing that makes my day','I will always make time for'];
+const CITIES=['Johannesburg','Pretoria','Cape Town','Durban','Gqeberha','Bloemfontein','Stellenbosch','Polokwane'];
+const FEATURES=[
+  {k:'boost',icon:'bolt',name:'Boost',desc:'Be among the first profiles people see in Discover for 30 minutes.',dur:30*MIN,field:'boostUntil',unit:'30 minutes'},
+  {k:'spotlight',icon:'star',name:'Spotlight',desc:'Hold the very top of Discover for a full day.',dur:DAY,field:'spotlightUntil',unit:'24 hours'},
+  {k:'reveal',icon:'eye',name:'See who likes you',desc:'Unblur everyone who has liked you, and like them back straight away.',dur:DAY,field:'revealUntil',unit:'24 hours'},
+  {k:'receipts',icon:'check',name:'Read receipts',desc:'See when your messages have been read.',dur:7*DAY,field:'receiptsUntil',unit:'7 days'},
+  {k:'incognito',icon:'lock',name:'Private mode',desc:'Only people you have liked can see your profile.',dur:7*DAY,field:'incognitoUntil',unit:'7 days'},
+  {k:'morelikes',icon:'heart',name:'10 more likes today',desc:'Add ten likes to today\'s allowance.',unit:'today'},
+  {k:'superlike',icon:'star',name:'Super Like',desc:'Tell one person they stand out. They see it first. Used from Discover.',unit:'each',passive:true},
+  {k:'rewind',icon:'undo',name:'Rewind',desc:'Take back your last like or pass. Used from Discover.',unit:'each',passive:true}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const today=()=>new Date().toISOString().slice(0,10);
+function age(dob){const d=new Date(dob),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
+function dobFor(a){const d=new Date();d.setFullYear(d.getFullYear()-a);d.setMonth(d.getMonth()-4);return d.toISOString().slice(0,10)}
+function ago(t){const s=(Date.now()-t)/1e3;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';return Math.floor(s/86400)+' d ago'}
+function left(t){let s=Math.max(0,Math.floor((t-Date.now())/1e3));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);if(d)return d+'d '+h+'h';if(h)return h+'h '+m+'m';return m+'m '+String(s%60).padStart(2,'0')+'s'}
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+const money=n=>esc(db.settings.currency)+Number(n).toLocaleString();
+const dateStr=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+
+const ICONS={
+  heart:'<path d="M12 20.5s-7.2-4.4-9.2-9C1.2 7.900 3.300 4.500 6.800 4.500c2 0 3.400 1 5.200 3 1.800-2 3.200-3 5.200-3 3.500 0 5.600 3.400 4 7-2 4.600-9.200 9-9.200 9z"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  star:'<path d="M12 3l2.700 5.800 6.300.8-4.600 4.400 1.200 6.300L12 17.300l-5.600 3 1.200-6.300L3 9.600l6.300-.8z"/>',
+  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',
+  chat:'<path d="M21 12a8 8 0 01-11.600 7.100L4 20l1-4.600A8 8 0 1121 12z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+  users:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0113 0"/><path d="M16 4.800a3.500 3.500 0 010 6.400M18 14.500a6.500 6.500 0 013.500 5.500"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
+  spark:'<path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  check:'<path d="M5 12.500l4.500 4.500L19 7"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  eye:'<path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  sliders:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  flag:'<path d="M5 21V4h12l-2 4 2 4H5"/>',
+  send:'<path d="M4 12l16-8-6 16-3-7z"/>',
+  camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',
+  logout:'<path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/>',
+  chart:'<path d="M3 20h18M6 20v-8M11 20V5M16 20v-11"/>',
+  pin:'<path d="M12 21s7-6.200 7-11a7 7 0 10-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+  card:'<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3 10h18"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
+const RINGS=(a='#E9B7C3',b='#D6AE62',w=3)=>`<svg viewBox="0 0 76 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="${a}" stroke-width="${w}"/><circle cx="50" cy="26" r="22" fill="none" stroke="${b}" stroke-width="${w}"/></svg>`;
+const WALL=`<svg class="rings" viewBox="0 0 900 620" aria-hidden="true"><defs><radialGradient id="g1"><stop offset=".55" stop-color="#7B1E3C" stop-opacity="0"/><stop offset="1" stop-color="#E9B7C3"/></radialGradient><radialGradient id="g2"><stop offset=".55" stop-color="#D6AE62" stop-opacity="0"/><stop offset="1" stop-color="#D6AE62"/></radialGradient></defs><circle cx="330" cy="310" r="280" fill="url(#g1)" opacity=".5"/><circle cx="570" cy="310" r="280" fill="url(#g2)" opacity=".4"/><circle cx="330" cy="310" r="280" fill="none" stroke="#E9B7C3" stroke-width="2"/><circle cx="570" cy="310" r="280" fill="none" stroke="#D6AE62" stroke-width="2"/><circle cx="330" cy="310" r="230" fill="none" stroke="#E9B7C3" stroke-width=".7" opacity=".6"/><circle cx="570" cy="310" r="230" fill="none" stroke="#D6AE62" stroke-width=".7" opacity=".6"/></svg>`;
+const logo=(href='#/')=>`<a class="logo" href="${href}" aria-label="STPORA home">${RINGS()}<span>STPORA</span></a>`;
+
+function photo(u,cls=''){
+  if(u.photo)return `<div class="ph ${cls}" role="img" aria-label="Photo of ${esc(u.name)}" style="background-image:url('${u.photo}')"></div>`;
+  return `<div class="ph gen ${cls}" style="--h:${u.hue||0}" role="img" aria-label="${esc(u.name)}"><svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMax slice"><circle cx="50" cy="58" r="18" fill="rgba(255,255,255,.34)"/><path d="M12 126c0-25 17-39 38-39s38 14 38 39z" fill="rgba(255,255,255,.34)"/></svg><span>${esc((u.name||'?')[0])}</span></div>`;
+}
+const verifiedTag=u=>u.verified==='verified'?`<span class="tag ok">${ic('shield')}Verified</span>`:'';
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+function modal(html,wide){const m=$('#modal');m.innerHTML=`<div class="sheet ${wide?'wide':''}" role="dialog" aria-modal="true">${html}</div>`;m.classList.add('open')}
+function closeModal(){$('#modal').classList.remove('open');$('#modal').innerHTML=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ---------- seed data (every person below is invented demo data) ---------- */
+function blankUser(o){
+  return Object.assign({id:uid(),role:'user',email:'',password:'',name:'',dob:dobFor(30),gender:'woman',seeking:'men',city:CITIES[0],intent:INTENTS[0],job:'',bio:'',interests:[],prompts:[],photo:null,hue:Math.floor(Math.random()*360),verified:'none',status:'active',credits:0,boostUntil:0,spotlightUntil:0,revealUntil:0,receiptsUntil:0,incognitoUntil:0,premiumUntil:0,trial:false,trialIntro:false,trialEndedSeen:false,verifyNote:'',openHiv:false,openYounger:false,likes:{day:today(),used:0,extra:0},filters:{min:18,max:80,intent:'',verified:false,openOnly:false,youngerOnly:false},blocked:[],createdAt:Date.now(),lastActive:Date.now(),demo:false},o);
+}
+function seed(){
+  const t=Date.now();
+  const P=[
+   ['Thabo','man','women',46,'Johannesburg','Civil engineer',0,['Hiking','Braai','Family time','Football','Coffee'],'Bridges by day, slow-cooked oxtail by night. Looking for someone to build an ordinary, happy life with.',[[0,'Church, lunch at my gran\'s, then a long walk at Delta Park.'],[4,'Arguing about paint colours for a house we both love.']]],
+   ['Liam','man','women',43,'Cape Town','Marine biologist',2,['Surfing','Photography','Dogs','Camping','Cooking'],'I count kelp for a living. Honest, a bit quiet at first, very loyal after.',[[2,'Remembering the small thing I said three weeks ago.'],[6,'When my dog picks my side of the couch.']]],
+   ['Sipho','man','women',52,'Durban','High school teacher',1,['Faith','Reading','Running','Volunteering','Family time'],'Maths teacher for twenty-five years, church drummer, father of two grown sons. Ready to share the next chapter.',[[1,'We can sit in silence and it still feels like company.'],[7,'My learners, my mother, and a 5km before sunrise.']]],
+   ['Pieter','man','women',57,'Stellenbosch','Winemaker',0,['Wine farms','Cooking','Cycling','Gardening','Live music'],'Divorced, grown from it, and not in a hurry. I would rather meet one right person than ten nice ones.',[[3,'Saying what I feel before it becomes a harvest-sized problem.'],[0,'Farmers\' market, the bike, something on the fire by four.']]],
+   ['Kagiso','man','women',44,'Pretoria','Software developer',3,['Board games','Podcasts','Coffee','Hiking','Film'],'Introvert with a loud laugh. I plan dates properly and I text back.',[[5,'The one who fixes the Wi-Fi and never forgets a birthday.'],[2,'A long conversation that makes us miss the movie.']]],
+   ['Daniel','man','everyone',48,'Cape Town','Architect',2,['Art galleries','Running','Travel','Baking','Cats'],'I notice doorways and I bake when stressed. Looking for my person.',[[4,'Still choosing each other on a Tuesday.'],[6,'Good light through a kitchen window.']]],
+   ['Ruan','man','women',41,'Bloemfontein','Veterinarian',0,['Dogs','Rugby','Camping','Braai','Family time'],'Farm kid turned vet, divorced and on good terms. Simple needs: honesty, laughter, and someone who likes animals.',[[1,'You meet my children and it is not awkward.'],[7,'Saturday rugby with my dad.']]],
+   ['Mpho','man','women',55,'Johannesburg','Paediatric nurse',1,['Faith','Cooking','Dancing','Volunteering','Reading'],'Widowed six years, father of a daughter at university. I would like to laugh over dinner with a good woman again.',[[2,'Patience. And proper pap.'],[3,'Resting without feeling guilty.']]],
+   ['Naledi','woman','men',45,'Johannesburg','Accountant',0,['Hiking','Cooking','Faith','Travel','Coffee'],'Steady, warm, a little competitive at board games. I am here for the real thing.',[[0,'Early service, a hike at Klipriviersberg, cooking for whoever shows up.'],[4,'Still laughing at the same jokes.']]],
+   ['Zanele','woman','men',49,'Durban','Doctor',1,['Running','Reading','Family time','Yoga','Live music'],'Long shifts, big heart. I want a partner, not a project.',[[1,'I stop checking my phone.'],[7,'My sisters, and the ocean at 6am.']]],
+   ['Chloe','woman','men',42,'Cape Town','Primary school teacher',2,['Baking','Dogs','Camping','Gardening','Film'],'I cry at adverts and I keep plants alive. Looking for kind and consistent.',[[6,'A learner finally getting long division.'],[2,'Consistency. And koeksisters.']]],
+   ['Lerato','woman','men',51,'Pretoria','Attorney',0,['Art galleries','Wine farms','Travel','Dancing','Podcasts'],'Direct, loyal and funnier than my job suggests. I know what I want.',[[3,'Letting someone else drive.'],[4,'Hosting loud Christmas lunches.']]],
+   ['Ayesha','woman','men',47,'Durban','Pharmacist',1,['Faith','Cooking','Family time','Reading','Volunteering'],'Family matters to me, faith matters to me, and I make an excellent biryani.',[[5,'The calm one who remembers everything.'],[1,'Our families ask about each other.']]],
+   ['Nomsa','woman','men',58,'Johannesburg','Business owner',3,['Gardening','Coffee','Live music','Yoga','Travel'],'Built a business, raised a daughter, learned patience. Open to a slow, honest start.',[[0,'Garden, jazz on the radio, nowhere to be.'],[3,'Asking for help.']]],
+   ['Priya','woman','everyone',43,'Cape Town','UX designer',2,['Photography','Hiking','Cats','Board games','Baking'],'Curious about everything, never married, no regrets. I want a best friend I also get to kiss.',[[2,'Showing up when you said you would.'],[6,'Finding a new trail.']]],
+   ['Thandiwe','woman','men',54,'Gqeberha','Physiotherapist',0,['Running','Surfing','Dogs','Braai','Family time'],'Active, family-minded, bad at pretending. Hoping to meet someone ready.',[[4,'Coaching under-9s badly, together.'],[7,'A run and my mother\'s phone call.']]]
+  ];
+  const users=P.map((p,i)=>blankUser({id:'d'+(i+1),email:p[0].toLowerCase()+'@demo.stpora',password:'demo123',name:p[0],gender:p[1],seeking:p[2],dob:dobFor(p[3]),city:p[4],job:p[5],intent:INTENTS[p[6]],interests:p[7],bio:p[8],prompts:p[9].map(x=>({q:PROMPTS[x[0]],a:x[1]})),hue:(i*47+15)%360,verified:i%3===0?'verified':'none',demo:true,openHiv:i%5<3,openYounger:[1,3,4,9,10,12,14,16].includes(i+1),createdAt:t-(i%7)*DAY-HOUR,lastActive:t-i*HOUR}));
+  users[4].verified='pending'; users[10].verified='pending';
+  users[1].boostUntil=t+25*MIN;
+  const demo=blankUser({id:'u_demo',email:'demo@stpora.app',password:'demo123',name:'Amahle',gender:'woman',seeking:'men',dob:dobFor(44),city:'Johannesburg',job:'Landscape architect',intent:INTENTS[0],interests:['Hiking','Cooking','Family time','Coffee','Gardening','Reading'],bio:'I design gardens and I am patient with things that take time to grow.',prompts:[{q:PROMPTS[0],a:'Coffee on the stoep, a long hike, cooking for people I love.'},{q:PROMPTS[1],a:'We make plans for next month without thinking twice.'}],hue:330,verified:'verified',credits:60,openHiv:true,openYounger:true,createdAt:t-2*DAY});
+  const owner=blankUser({id:'u_owner',role:'super',email:'owner@stpora.app',password:'owner123',name:'Site Owner',hue:280});
+  const admin=blankUser({id:'u_admin',role:'admin',email:'admin@stpora.app',password:'admin123',name:'Support Admin',hue:160});
+  users.push(demo,owner,admin);
+  const m1={id:'m1',a:'u_demo',b:'d5',at:t-20*HOUR};
+  return {
+    v:1,
+    settings:{currency:'R',dailyLikes:20,welcomeCredits:20,trialDays:2,announcement:'',
+      prices:{boost:30,spotlight:120,reveal:25,receipts:40,incognito:60,morelikes:15,superlike:10,rewind:5,premium7:150,premium30:450},
+      packs:[{id:'p1',name:'Starter',credits:50,price:49},{id:'p2',name:'Steady',credits:150,price:119},{id:'p3',name:'Devoted',credits:400,price:249},{id:'p4',name:'Evergreen',credits:1000,price:499}]},
+    users,
+    swipes:[{from:'d1',to:'u_demo',type:'super',note:'A hike and then cooking for people? Same Sunday.',at:t-5*HOUR},{from:'d4',to:'u_demo',type:'like',note:'',at:t-9*HOUR},{from:'d8',to:'u_demo',type:'like',note:'',at:t-30*HOUR},{from:'u_demo',to:'d5',type:'like',note:'',at:t-21*HOUR},{from:'d5',to:'u_demo',type:'like',note:'',at:t-20*HOUR}],
+    matches:[m1],
+    messages:[{id:'x1',matchId:'m1',from:'d5',text:'Hi Amahle. A landscape architect! Does that mean you judge everyone\'s garden?',at:t-19*HOUR,readAt:t-18*HOUR},{id:'x2',matchId:'m1',from:'u_demo',text:'Quietly, yes. Yours is probably fine.',at:t-18*HOUR,readAt:t-17*HOUR},{id:'x3',matchId:'m1',from:'d5',text:'It is two succulents and a dream. Coffee this weekend so you can advise?',at:t-2*HOUR,readAt:0}],
+    reports:[{id:'r1',from:'d9',against:'d7',reason:'Rude or abusive messages',details:'Demo report so the queue is not empty.',status:'open',at:t-6*HOUR}],
+    tx:[{id:'t1',userId:'u_demo',type:'bonus',credits:20,amount:0,label:'Welcome credits',at:t-2*DAY},{id:'t2',userId:'u_demo',type:'purchase',credits:50,amount:49,label:'Starter pack',at:t-DAY},{id:'t3',userId:'u_demo',type:'spend',credits:-10,amount:0,label:'Super Like',at:t-22*HOUR}],
+    audit:[],
+    session:{userId:null}
+  };
+}
+let db=Store.read()||seed();
+// Fill in fields added after a browser first saved its data.
+db.settings.prices=Object.assign({premium7:150,premium30:450},db.settings.prices);
+if(db.settings.trialDays==null)db.settings.trialDays=2;
+const YOUNGER_LABEL='Open to dating someone younger';
+// Give the sample profiles this preference in browsers that saved data before it existed.
+if(!db.youngerSeeded){db.youngerSeeded=true;db.users.forEach(u=>{if(u.demo&&!u.openYounger)u.openYounger=['d1','d3','d4','d9','d10','d12','d14','d16','u_demo'].includes(u.id)})}
+const youngerChip=u=>u.openYounger?`<span class="chip pref">${ic('heart')}${YOUNGER_LABEL}</span>`:'';
+const youngerBox=on=>`<label class="row" style="align-items:flex-start"><input type="checkbox" name="openYounger" ${on?'checked':''} style="margin-top:.3rem;width:20px;height:20px;flex:none"><span>I am open to dating someone younger than me. <span class="muted small">Shown on your profile next to your interests.</span></span></label>`;
+const OPEN_LABEL='Open to dating someone living with HIV';
+// Private preference, never a health status. Shown only between two members who both ticked it.
+const openBox=on=>`<div class="card" style="padding:1rem 1.1rem"><b>One optional, private preference</b><label class="row" style="align-items:flex-start;margin-top:.6rem"><input type="checkbox" name="openHiv" ${on?'checked':''} style="margin-top:.3rem;width:20px;height:20px;flex:none"><span>I am open to dating someone who is living with HIV.</span></label><p class="small muted" style="margin-top:.6rem">This is a dating preference, not a statement about your own health, and STPORA never asks for anyone's status. It is hidden from your public profile and shown only to members who ticked it too. By ticking it you agree to STPORA using it for matching. You can switch it off at any time.</p></div>`;
+const bothOpen=(a,b)=>!!(a&&b&&a.id!==b.id&&a.openHiv&&b.openHiv);
+const isPremium=u=>(u.premiumUntil||0)>Date.now();
+const PERKS=['Unlimited likes every day','See everyone who likes you, unblurred','Read receipts in every chat','Free rewinds in Discover'];
+function save(){if(!Store.write(db))toast('Browser storage is full. Use a smaller photo.')}
+const U=id=>db.users.find(u=>u.id===id);
+const me=()=>db.session.userId?U(db.session.userId):null;
+const isStaff=u=>u&&(u.role==='admin'||u.role==='super');
+function log(action,target){const m=me();db.audit.unshift({id:uid(),actor:m?m.name:'system',role:m?m.role:'',action,target:target||'',at:Date.now()});db.audit=db.audit.slice(0,300)}
+
+/* ---------- routing ---------- */
+const go=p=>{if(location.hash==='#'+p)render();else location.hash=p};
+window.addEventListener('hashchange',()=>{closeModal();render();window.scrollTo(0,0)});
+function route(){return (location.hash.slice(1)||'/').split('/').filter(Boolean)}
+
+function render(){
+  const r=route(),m=me(),app=$('#app');
+  document.body.classList.toggle('inapp',!!m&&(r[0]==='app'||r[0]==='admin'));document.body.dataset.page=r[0]==='app'?(r[1]||'discover'):r[0]==='admin'?'admin':(r[0]||'home');
+  if(m&&m.status==='suspended'){db.session.userId=null;save();return go('/login')}
+  if(r[0]==='app'){ if(!m)return go('/login'); if(isStaff(m))return go('/admin/overview'); app.innerHTML=userShell(r,m); afterRender(r); return }
+  if(r[0]==='admin'){ if(!m)return go('/login'); if(!isStaff(m))return go('/app/discover'); app.innerHTML=adminShell(r,m); return }
+  if(r[0]==='login'){ if(m)return go(isStaff(m)?'/admin/overview':'/app/discover'); app.innerHTML=loginView(); return }
+  if(r[0]==='signup'){ if(m)return go('/app/discover'); app.innerHTML=signupView(); return }
+  app.innerHTML=landing(m);
+  const bar=$('#stickycta'),cta=$('.hero-cta');if(bar&&cta&&'IntersectionObserver' in window)new IntersectionObserver(es=>bar.classList.toggle('show',!es[0].isIntersecting)).observe(cta);
+}
+function afterRender(r){ if(r[1]==='chat'){const b=$('.msgs');if(b)b.scrollTop=b.scrollHeight}
+  if(!r[1]||r[1]==='discover')bindSwipe();
+  const m=me();if(!m)return;const perks=`<ul style="margin:1rem 0 0;padding:0;list-style:none">${PERKS.map(p=>`<li class="row" style="padding:.35rem 0"><span style="color:var(--sage)">${ic('check')}</span>${p}</li>`).join('')}</ul>`;
+  if(m.trialIntro){m.trialIntro=false;save();modal(`<h2>Welcome, ${esc(m.name)}. Premium is on us for ${db.settings.trialDays} days</h2><p class="muted">Your profile is live. To help you get started, you have every Premium feature until ${dateStr(m.premiumUntil)}.</p>${perks}<button class="btn block" style="margin-top:1.25rem" onclick="closeModal()">Start meeting people</button>`)}
+  else if(m.trial&&!m.trialEndedSeen&&!isPremium(m)){m.trialEndedSeen=true;save();modal(`<h2>Your free Premium days have ended</h2><p class="muted">You can keep liking, matching and chatting for free. These extras are now switched off:</p>${perks}<div class="row wrap" style="margin-top:1.25rem"><button class="btn" onclick="closeModal();go('/app/credits')">Keep Premium</button><button class="btn ghost" onclick="closeModal()">Continue for free</button></div>`)}
+}
+setInterval(()=>{let expired=false;document.querySelectorAll('[data-until]').forEach(el=>{const t=+el.dataset.until;if(t<=Date.now())expired=true;else el.textContent=left(t)});
+  if(expired&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!$('#modal').classList.contains('open'))render()},1000);
+
+/* =====================================================================
+   LANDING
+   ===================================================================== */
+function landing(m){
+  const s=db.users.find(u=>u.id==='d9')||db.users[0];
+  const enter=m?`<a class="btn light" href="#/${isStaff(m)?'admin/overview':'app/discover'}">Open STPORA</a>`:`<a class="btn ghost" href="#/login">Log in</a><a class="btn light" href="#/signup">Create a profile</a>`;
+  return `
+  <div class="land-top">${WALL}
+    <div class="nav">${logo()}<div class="row">${enter}</div></div>
+    <div class="hero">
+      <div class="hero-text">
+        <h1>For people who have lived a little, and know what they want next.</h1>
+        <p class="lead">STPORA is a dating community for mature, established adults. Whether you are starting again or have simply waited for the right person, you will meet people at the same stage of life who want a relationship that lasts.</p>
+        <div class="hero-cta"><a class="btn light" href="#/${m?(isStaff(m)?'admin/overview':'app/discover'):'signup'}">${m?'Open STPORA':'Create a profile'}</a><a class="btn ghost desk" href="#how">See how it works</a>${m?'':'<a class="btn ghost mob" href="#/login">I already have an account</a>'}</div>
+        <p class="fine">Free to join. A community for adults in midlife and beyond.</p>
+      </div>
+      <div class="sample" aria-label="Sample profile">
+        ${photo(s)}
+        <div class="in">
+          <div class="row between"><h3 style="font-size:1.6rem">${esc(s.name)}, ${age(s.dob)}</h3><span class="tag ok">${ic('shield')}Verified</span></div>
+          <p class="muted small" style="margin:.2rem 0 .9rem">${esc(s.city)}. Looking for ${esc(s.intent.toLowerCase())}.</p>
+          <div class="compat">${RINGS('#7B1E3C','#9A6E22',3)}<div><div class="pct">3 things</div><div class="small muted">you would have in common: hiking, cooking, coffee</div></div></div>
+          <p class="small muted" style="margin-top:.8rem">Sample profile</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Made for this stage of life.</h2>
+    <p class="intro">Most dating apps are designed for people who are just starting out. STPORA is designed for people with a life already in place: a career, a family, a history, and a clear idea of the companion they are looking for.</p>
+    <div class="three">
+      <div><div class="ico">${ic('heart')}</div><h3>Intent comes first</h3><p class="muted">You choose what you are looking for before anything else, and it sits at the top of your profile. You can filter Discover by it.</p></div>
+      <div><div class="ico">${ic('shield')}</div><h3>Real people, checked</h3><p class="muted">Members can ask for a verified badge. A moderator reviews each request, and every profile can be reported in two taps.</p></div>
+      <div><div class="ico">${ic('chat')}</div><h3>Fewer, better likes</h3><p class="muted">A daily limit on likes means each one is considered. You can attach a note to the exact answer that caught your eye.</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="how"><div class="section">
+    <h2>From first look to first date.</h2>
+    <ol class="steps">
+      <li><b>Say what you want</b><span class="muted">Build a profile with your intention, your interests and two answers in your own words. There is no rush and nothing to perform.</span></li>
+      <li><b>Like something specific</b><span class="muted">See one person at a time, with what the two of you share drawn where your circles overlap.</span></li>
+      <li><b>Match, then talk</b><span class="muted">Chat opens only when the like is mutual. Conversation starters come from their answers.</span></li>
+      <li><b>Meet, safely</b><span class="muted">The safety guide and the report button are always one tap away.</span></li>
+    </ol>
+  </div></section>
+
+  <section class="band"><div class="section safety">
+    <div><h2>Trust is the product.</h2><p class="intro">You should be able to tell who you are talking to and leave any conversation without a fuss.</p><a class="btn" style="margin-top:1.75rem" href="#/signup">Create a profile</a></div>
+    <ul>
+      <li>${ic('check')}<span><b>Verified badges</b><br><span class="muted">Reviewed by a moderator, never bought.</span></span></li>
+      <li>${ic('check')}<span><b>Block, unmatch and report</b><br><span class="muted">Available on every profile and inside every chat.</span></span></li>
+      <li>${ic('check')}<span><b>Your health is your business</b><br><span class="muted">STPORA never asks for health information. What you share with a match, and when, is entirely up to you.</span></span></li>
+      <li>${ic('check')}<span><b>Private mode and pause</b><br><span class="muted">Hide your profile from everyone you have not liked, or step away without deleting anything.</span></span></li>
+      <li>${ic('check')}<span><b>A community of peers</b><br><span class="muted">Date of birth is required. Our team reviews profiles and may disable accounts that do not fit the community STPORA is built for.</span></span></li>
+    </ul>
+  </div></section>
+
+  ${m?'':'<div class="stickycta" id="stickycta"><a class="btn block" href="#/signup">Create a profile</a></div>'}
+  <footer class="foot"><div class="in"><div>${logo()}<p style="margin-top:.8rem;max-width:30rem">Demo build. Profiles shown are sample data and everything you enter is stored only in this browser.</p></div><div class="row wrap" style="align-items:flex-start;gap:1.5rem"><a href="#/signup">Create a profile</a><a href="#/login">Log in</a><a href="#how">How it works</a></div></div></footer>`;
+}
+
+/* =====================================================================
+   AUTH
+   ===================================================================== */
+function authFrame(inner,quote){return `<div class="authbar"><a href="#/" aria-label="Back to home">${ic('back')}</a>${logo()}<span></span></div><div class="auth"><div class="side">${WALL}${logo()}<h2>${quote}</h2><p class="small" style="position:relative;color:#B9A8B6">Demo build. Data stays in this browser.</p></div><div class="main">${inner}</div></div>`}
+function loginView(){
+  return authFrame(`<form onsubmit="return login(event)" class="stack">
+    <div><h1>Welcome back</h1><p class="muted">Log in to see who has been thinking about you.</p></div>
+    <label class="f"><span>Email</span><input type="email" name="email" required autocomplete="username"></label>
+    <label class="f"><span>Password</span><input type="password" name="password" required autocomplete="current-password"></label>
+    <div class="err" id="err"></div>
+    <button class="btn block">Log in</button>
+    <p class="center">New here? <a class="link" href="#/signup">Create a profile</a></p>
+    <div class="demo-box"><b>Try a demo account</b><p class="small muted" style="margin:.2rem 0 .8rem">One click, no password. Remove this box before launch.</p>
+      <div class="row wrap"><button type="button" class="btn ghost sm" onclick="quickLogin('u_demo')">Member</button><button type="button" class="btn ghost sm" onclick="quickLogin('u_admin')">Admin</button><button type="button" class="btn ghost sm" onclick="quickLogin('u_owner')">Super user</button></div>
+    </div></form>`,'The good ones are worth the wait.');
+}
+function login(e){e.preventDefault();const f=new FormData(e.target);const u=db.users.find(x=>x.email.toLowerCase()===String(f.get('email')).trim().toLowerCase()&&x.password===f.get('password'));
+  if(!u){$('#err').textContent='That email and password do not match an account.';return false}
+  if(u.status==='suspended'){$('#err').textContent='This account has been disabled. Contact support if you believe this is a mistake.';return false}
+  startSession(u);return false}
+function quickLogin(id){const u=U(id);if(!u)return toast('That demo account was deleted. Reset demo data from the super user settings.');if(u.status==='suspended')return toast('That account has been disabled.');startSession(u)}
+function startSession(u){db.session.userId=u.id;u.lastActive=Date.now();save();go(isStaff(u)?'/admin/overview':'/app/discover')}
+function logout(){db.session.userId=null;save();go('/')}
+
+let draft=null;
+function newDraft(){draft={step:1,interests:[],photo:null}}
+function signupView(){
+  if(!draft)newDraft();const d=draft;
+  const prog=`<div class="progress">${[1,2,3].map(i=>`<i class="${i<=d.step?'on':''}"></i>`).join('')}</div>`;
+  let body='';
+  if(d.step===1)body=`<div><h1>Create your profile</h1><p class="muted">Step 1 of 3. The basics.</p></div>${prog}
+    <div class="card" style="padding:1rem 1.1rem;background:var(--sage-l);border-color:#BFD8D0"><b>Who STPORA is for</b><p class="small" style="margin-top:.25rem">STPORA is a community for mature, established adults in midlife and beyond who are looking for a lasting relationship. Your age is shown on your profile, and our team reviews new profiles to keep the community true to that purpose.</p></div>
+    <label class="f"><span>First name</span><input type="text" name="name" required maxlength="30" value="${esc(d.name||'')}"></label>
+    <label class="f"><span>Email</span><input type="email" name="email" required value="${esc(d.email||'')}"></label>
+    <label class="f"><span>Password</span><input type="password" name="password" required minlength="6" autocomplete="new-password"><span class="small muted" style="font-weight:400;margin-top:.3rem">At least 6 characters.</span></label>
+    <label class="f"><span>Date of birth</span><input type="date" name="dob" required value="${esc(d.dob||'')}"></label>`;
+  if(d.step===2)body=`<div><h1>What are you looking for?</h1><p class="muted">Step 2 of 3. This sits at the top of your profile.</p></div>${prog}
+    <div class="grid2"><label class="f"><span>I am a</span><select name="gender">${opt([['woman','Woman'],['man','Man'],['nonbinary','Non-binary person']],d.gender)}</select></label>
+    <label class="f"><span>Show me</span><select name="seeking">${opt([['men','Men'],['women','Women'],['everyone','Everyone']],d.seeking)}</select></label></div>
+    <label class="f"><span>I am looking for</span><select name="intent">${opt(INTENTS.map(i=>[i,i]),d.intent)}</select></label>
+    <div class="grid2"><label class="f"><span>City</span><select name="city">${opt(CITIES.map(i=>[i,i]),d.city)}</select></label>
+    <label class="f"><span>What I do</span><input type="text" name="job" maxlength="40" value="${esc(d.job||'')}"></label></div>
+    ${youngerBox(d.openYounger)}
+    ${openBox(d.openHiv)}`;
+  if(d.step===3)body=`<div><h1>In your own words</h1><p class="muted">Step 3 of 3. Specific beats polished.</p></div>${prog}
+    <div class="row"><div id="pprev">${photo({name:d.name,photo:d.photo,hue:d.hue||(d.hue=Math.floor(Math.random()*360))},'uavatar" style="width:72px;height:72px;border-radius:50%')}</div><label class="btn ghost sm">${ic('camera')}Add a photo<input type="file" accept="image/*" hidden onchange="readPhoto(this,x=>{draft.photo=x;keepDraft();render()})"></label></div>
+    <label class="f"><span>About me</span><textarea name="bio" maxlength="300" required>${esc(d.bio||'')}</textarea><span class="small muted" style="font-weight:400;margin-top:.3rem">Please keep health and medical details out of your public profile. Those are for private conversation, if and when you choose.</span></label>
+    <label class="f"><span>Answer one prompt</span><select name="pq">${opt(PROMPTS.map(i=>[i,i]),d.pq)}</select></label>
+    <label class="f"><span>Your answer</span><input type="text" name="pa" maxlength="120" required value="${esc(d.pa||'')}"></label>
+    <div><label class="f"><span>Interests, pick at least three</span></label><div class="chips">${INTERESTS.map(i=>`<button type="button" class="chip ${d.interests.includes(i)?'on':''}" onclick="toggleChip(this,draft.interests,'${esc(i)}')">${esc(i)}</button>`).join('')}</div></div>
+    <label class="row small" style="align-items:flex-start"><input type="checkbox" required style="margin-top:.25rem"><span>I understand that STPORA is a community for mature, established adults, that my date of birth is accurate, and that I will treat other members with honesty and respect.</span></label>`;
+  return authFrame(`<form id="suf" onsubmit="return signupNext(event)" class="stack">${body}
+    <div class="err" id="err"></div>
+    <div class="row">${d.step>1?`<button type="button" class="btn ghost" onclick="keepDraft();draft.step--;render()">Back</button>`:''}<button class="btn grow">${d.step<3?'Continue':'Create my profile'}</button></div>
+    ${d.step===1?`<p class="center">Already a member? <a class="link" href="#/login">Log in</a></p>`:''}</form>`,'Experience is the most attractive thing about you.');
+}
+const opt=(arr,sel)=>arr.map(([v,l])=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(l)}</option>`).join('');
+function toggleChip(el,arr,v){const i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);el.classList.toggle('on')}
+function keepDraft(){const f=$('#suf');if(!f)return;new FormData(f).forEach((v,k)=>{if(typeof v==='string')draft[k]=v});if(f.elements.openHiv){draft.openHiv=f.elements.openHiv.checked;draft.openYounger=f.elements.openYounger.checked}}
+function signupNext(e){e.preventDefault();keepDraft();const d=draft,err=t=>{$('#err').textContent=t;return false};
+  if(d.step===1){
+    if(db.users.some(u=>u.email.toLowerCase()===d.email.trim().toLowerCase()))return err('An account with that email already exists. Log in instead.');
+    if(!d.dob||age(d.dob)<18)return err('STPORA is for mature adults. You do not meet the minimum age to join.');
+    if(age(d.dob)>110)return err('Check your date of birth.');
+  }
+  if(d.step===3){
+    if(d.interests.length<3)return err('Pick at least three interests so we can show what you share.');
+    const u=blankUser({email:d.email.trim(),password:d.password,name:d.name.trim(),dob:d.dob,gender:d.gender,seeking:d.seeking,intent:d.intent,city:d.city,job:d.job||'',bio:d.bio,prompts:[{q:d.pq,a:d.pa}],interests:d.interests.slice(),photo:d.photo,hue:d.hue,openHiv:!!d.openHiv,openYounger:!!d.openYounger,credits:db.settings.welcomeCredits,premiumUntil:db.settings.trialDays>0?Date.now()+db.settings.trialDays*DAY:0,trial:db.settings.trialDays>0,trialIntro:db.settings.trialDays>0});
+    db.users.push(u);
+    if(u.credits)db.tx.push({id:uid(),userId:u.id,type:'bonus',credits:u.credits,amount:0,label:'Welcome credits',at:Date.now()});
+    // Demo behaviour: a few compatible sample profiles like the new member so "Likes" is not empty.
+    db.users.filter(x=>x.demo&&x.status==='active'&&seeks(u,x)&&seeks(x,u)).sort((a,b)=>compat(u,b).score-compat(u,a).score).slice(0,3).forEach((x,i)=>db.swipes.push({from:x.id,to:u.id,type:i?'like':'super',note:'',at:Date.now()-i*HOUR}));
+    draft=null;startSession(u);return false;
+  }
+  d.step++;render();return false}
+function readPhoto(input,cb){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,640/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};img.onerror=()=>toast('That file is not an image we can read.');img.src=r.result};r.readAsDataURL(f)}
+
+/* =====================================================================
+   MEMBER APP: data actions
+   ===================================================================== */
+function seeks(a,b){return a.seeking==='everyone'||(a.seeking==='women'&&b.gender==='woman')||(a.seeking==='men'&&b.gender==='man')}
+function compat(a,b){const shared=a.interests.filter(i=>b.interests.includes(i));const sameIntent=a.intent===b.intent,sameCity=a.city===b.city;
+  return {shared,sameIntent,sameCity,score:Math.min(97,36+shared.length*9+(sameIntent?18:0)+(sameCity?10:0))}}
+function candidates(m){const now=Date.now(),seen=new Set(db.swipes.filter(s=>s.from===m.id).map(s=>s.to));
+  const rank=u=>(u.spotlightUntil>now?2000:0)+(u.boostUntil>now?1000:0)+(db.swipes.some(s=>s.from===u.id&&s.to===m.id&&s.type==='super')?500:0)+compat(m,u).score;
+  return db.users.filter(u=>u.role==='user'&&u.id!==m.id&&u.status==='active'&&!seen.has(u.id)&&!m.blocked.includes(u.id)&&!u.blocked.includes(m.id)&&seeks(m,u)&&seeks(u,m)
+    &&age(u.dob)>=m.filters.min&&age(u.dob)<=m.filters.max&&(!m.filters.intent||u.intent===m.filters.intent)&&(!m.filters.verified||u.verified==='verified')&&(!(m.filters.openOnly&&m.openHiv)||u.openHiv)&&(!m.filters.youngerOnly||u.openYounger)
+    &&(u.incognitoUntil<now||db.swipes.some(s=>s.from===u.id&&s.to===m.id&&s.type!=='pass'))).sort((a,b)=>rank(b)-rank(a))}
+function likeState(m){if(m.likes.day!==today())m.likes={day:today(),used:0,extra:0};if(isPremium(m))return {used:m.likes.used,limit:Infinity,left:Infinity};return {used:m.likes.used,limit:db.settings.dailyLikes+m.likes.extra,left:Math.max(0,db.settings.dailyLikes+m.likes.extra-m.likes.used)}}
+function spend(key,label){const m=me(),cost=db.settings.prices[key];
+  if(m.credits<cost){openStore(`${label||'That'} costs ${cost} credits and you have ${m.credits}.`);return false}
+  m.credits-=cost;db.tx.push({id:uid(),userId:m.id,type:'spend',credits:-cost,amount:0,label:label,at:Date.now()});return true}
+function buy(packId){const m=me(),p=db.settings.packs.find(x=>x.id===packId);if(!p)return;
+  // Demo checkout: credits are added immediately and no card is asked for. Replace with a payment provider call later.
+  m.credits+=p.credits;db.tx.push({id:uid(),userId:m.id,type:'purchase',credits:p.credits,amount:p.price,label:p.name+' pack',at:Date.now()});save();closeModal();render();toast(p.credits+' credits added.')}
+function activate(key){const m=me(),f=FEATURES.find(x=>x.k===key);if(!f||f.passive)return;
+  if(!spend(key,f.name))return;
+  if(key==='morelikes'){likeState(m);m.likes.extra+=10}else m[f.field]=Math.max(Date.now(),m[f.field]||0)+f.dur;
+  save();render();toast(f.name+' is on.')}
+function buyPremium(days){const m=me();if(!spend('premium'+days,'Premium, '+days+' days'))return;m.premiumUntil=Math.max(Date.now(),m.premiumUntil||0)+days*DAY;m.trialEndedSeen=true;save();render();toast('Premium is on.')}
+// Drag the Discover card left to pass or right to like, as in a native app.
+function bindSwipe(){const card=$('.dcard');if(!card)return;let sx=0,sy=0,dx=0,drag=false,locked=false;const yes=card.querySelector('.stamp.yes'),no=card.querySelector('.stamp.no');
+  const reset=()=>{card.style.transition='transform .2s';card.style.transform='';yes.style.opacity=no.style.opacity=0};
+  card.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX;sy=e.clientY;dx=0;drag=true;locked=false;card.style.transition='none'});
+  card.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;const dy=e.clientY-sy;
+    if(!locked){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>Math.abs(dx)){drag=false;return}locked=true;try{card.setPointerCapture(e.pointerId)}catch(_){}}
+    card.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;yes.style.opacity=Math.max(0,Math.min(1,dx/90));no.style.opacity=Math.max(0,Math.min(1,-dx/90))});
+  const end=()=>{if(!drag)return;drag=false;if(!locked||Math.abs(dx)<100)return reset();
+    const type=dx>0?'like':'pass',m=me(),c=candidates(m)[0];if(!c||(type==='like'&&!canLike(m,type)))return reset();
+    if(navigator.vibrate)navigator.vibrate(12);card.style.transition='transform .2s,opacity .2s';card.style.transform=`translateX(${dx>0?520:-520}px) rotate(${dx>0?18:-18}deg)`;card.style.opacity=0;setTimeout(()=>doSwipe(c.id,type),190)};
+  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',()=>{drag=false;reset()});}
+function swipe(type,note){const m=me(),c=candidates(m)[0];if(!c)return;
+  const card=$('.dcard');const run=()=>doSwipe(c.id,type,note);
+  if(type!=='pass'&&!canLike(m,type))return;
+  if(card&&!matchMedia('(prefers-reduced-motion:reduce)').matches){card.classList.add(type==='pass'?'swipe-out-l':'swipe-out-r');setTimeout(run,250)}else run()}
+function canLike(m,type){if(likeState(m).left<=0){modal(`<h2>You are out of likes for today</h2><p class="muted">Members get ${db.settings.dailyLikes} likes a day so each one counts. They refill at midnight, or you can add ten more now.</p><div class="row" style="margin-top:1.25rem"><button class="btn" onclick="closeModal();activate('morelikes')">Add 10 likes for ${db.settings.prices.morelikes} credits</button><button class="btn ghost" onclick="closeModal()">Wait</button></div>`);return false}
+  if(type==='super'&&m.credits<db.settings.prices.superlike){openStore(`A Super Like costs ${db.settings.prices.superlike} credits and you have ${m.credits}.`);return false}return true}
+function doSwipe(id,type,note){const m=me(),c=U(id);if(!c)return;
+  if(type!=='pass'){if(!canLike(m,type))return;if(type==='super'&&!spend('superlike','Super Like to '+c.name))return;m.likes.used++}
+  db.swipes=db.swipes.filter(s=>!(s.from===m.id&&s.to===c.id));
+  db.swipes.push({from:m.id,to:c.id,type,note:note||'',at:Date.now()});
+  let matched=null;
+  if(type!=='pass'){
+    let back=db.swipes.find(s=>s.from===c.id&&s.to===m.id);
+    // Demo behaviour: sample profiles decide instantly whether to like back.
+    if(!back&&c.demo&&hash(c.id+m.id)%100<(type==='super'?85:55)){back={from:c.id,to:m.id,type:'like',note:'',at:Date.now()};db.swipes.push(back)}
+    if(back&&back.type!=='pass'&&!findMatch(m.id,c.id)){matched={id:uid(),a:m.id,b:c.id,at:Date.now()};db.matches.push(matched)}
+  }
+  save();closeModal();render();
+  if(matched)modal(`<div class="center"><div class="matchart">${photo(m)}${photo(c)}</div><h2>You and ${esc(c.name)} both said yes</h2><p class="muted">Chat is open. A good first message mentions something from their profile.</p><div class="row" style="justify-content:center;margin-top:1.25rem"><button class="btn" onclick="closeModal();go('/app/chat/${matched.id}')">Send a message</button><button class="btn ghost" onclick="closeModal()">Keep looking</button></div></div>`);
+  else if(type==='super')toast('Super Like sent to '+c.name+'.');
+}
+const findMatch=(a,b)=>db.matches.find(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a));
+function rewind(){const m=me(),mine=db.swipes.filter(s=>s.from===m.id);const last=mine[mine.length-1];
+  if(!last)return toast('Nothing to rewind yet.');
+  if(findMatch(m.id,last.to))return toast('You matched with that person, so there is nothing to take back. You can unmatch from the chat.');
+  if(!isPremium(m)&&!spend('rewind','Rewind'))return;
+  db.swipes.splice(db.swipes.indexOf(last),1);if(last.type!=='pass'&&m.likes.used>0)m.likes.used--;save();render();toast('Rewound. They are back in Discover.')}
+function resetPasses(){const m=me();db.swipes=db.swipes.filter(s=>!(s.from===m.id&&s.type==='pass'));save();render()}
+function myMatches(m){return db.matches.filter(x=>x.a===m.id||x.b===m.id).map(x=>({m:x,o:U(x.a===m.id?x.b:x.a)})).filter(x=>x.o&&x.o.status!=='suspended').map(x=>{const ms=db.messages.filter(g=>g.matchId===x.m.id);x.last=ms[ms.length-1];x.unread=ms.filter(g=>g.from!==m.id&&!g.readAt).length;return x}).sort((a,b)=>(b.last?b.last.at:b.m.at)-(a.last?a.last.at:a.m.at))}
+function likesToMe(m){return db.swipes.filter(s=>s.to===m.id&&s.type!=='pass'&&!db.swipes.some(z=>z.from===m.id&&z.to===s.from)&&!m.blocked.includes(s.from)).map(s=>({s,u:U(s.from)})).filter(x=>x.u&&x.u.status==='active').sort((a,b)=>(b.s.type==='super')-(a.s.type==='super')||b.s.at-a.s.at)}
+const REPLIES=['That made me smile. Tell me more?','Ha, fair. What does a good weekend look like for you?','I like that. What are you hoping to find here?','Same, honestly. Coffee or a walk for a first meeting?','Good question. Let me think and answer properly tonight.','I would like that. Which side of town are you on?'];
+function sendMsg(e,matchId){e.preventDefault();const inp=e.target.elements.text,text=inp.value.trim();if(!text)return false;const m=me(),mt=db.matches.find(x=>x.id===matchId);if(!mt)return false;
+  db.messages.push({id:uid(),matchId,from:m.id,text:text.slice(0,1000),at:Date.now(),readAt:0});save();render();const ni=$('.chat input[name=text]');if(ni)ni.focus();
+  const o=U(mt.a===m.id?mt.b:mt.a);
+  // Demo behaviour: sample profiles send a canned reply. Real members reply themselves.
+  if(o&&o.demo)setTimeout(()=>{if(!db.matches.find(x=>x.id===matchId)||!U(o.id))return;const n=db.messages.filter(g=>g.matchId===matchId&&g.from===o.id).length;
+    db.messages.forEach(g=>{if(g.matchId===matchId&&g.from===m.id&&!g.readAt)g.readAt=Date.now()});
+    db.messages.push({id:uid(),matchId,from:o.id,text:REPLIES[n%REPLIES.length],at:Date.now(),readAt:0});
+    const r=route();if(r[1]==='chat'&&r[2]===matchId&&me()&&me().id===m.id){const cur=$('.chat input[name=text]'),v=cur?cur.value:'',foc=cur&&document.activeElement===cur;markRead(matchId);save();render();const n2=$('.chat input[name=text]');if(n2){n2.value=v;if(foc)n2.focus()}}else{save();if(me()&&route()[0]==='app')render()}
+  },1500);
+  return false}
+function markRead(matchId){const m=me();let ch=false;db.messages.forEach(g=>{if(g.matchId===matchId&&g.from!==m.id&&!g.readAt){g.readAt=Date.now();ch=true}});if(ch)save()}
+function useIce(t){const i=$('.chat input[name=text]');if(i){i.value=t;i.focus()}}
+function removeMatch(id){db.matches=db.matches.filter(x=>x.id!==id);db.messages=db.messages.filter(g=>g.matchId!==id)}
+function unmatch(id){const mt=db.matches.find(x=>x.id===id);if(!mt)return;modal(`<h2>Unmatch?</h2><p class="muted">The conversation is deleted for both of you and they will not be told why.</p><div class="row" style="margin-top:1.25rem"><button class="btn" onclick="removeMatch('${id}');save();closeModal();go('/app/matches');toast('Unmatched.')">Unmatch</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>`)}
+function blockUser(id){const m=me();if(!m.blocked.includes(id))m.blocked.push(id);const mt=findMatch(m.id,id);if(mt)removeMatch(mt.id);save();closeModal();go('/app/discover');toast('Blocked. You will not see each other again.')}
+function reportForm(id){const u=U(id);if(!u)return;modal(`<form onsubmit="return submitReport(event,'${id}')" class="stack"><div><h2>Report ${esc(u.name)}</h2><p class="muted">Reports go to the moderation team. ${esc(u.name)} is not told who reported them.</p></div>
+  <label class="f"><span>What happened?</span><select name="reason">${opt(['Fake profile or impersonation','Rude or abusive messages','Asking for money','Shared someone\'s private health information','Inappropriate photos or content','Under 18','Something else'].map(x=>[x,x]))}</select></label>
+  <label class="f"><span>Details, optional</span><textarea name="details" maxlength="500"></textarea></label>
+  <label class="row small"><input type="checkbox" name="block" checked><span>Also block ${esc(u.name)}</span></label>
+  <div class="row"><button class="btn">Send report</button><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button></div></form>`)}
+function submitReport(e,id){e.preventDefault();const f=new FormData(e.target);db.reports.unshift({id:uid(),from:me().id,against:id,reason:f.get('reason'),details:String(f.get('details')).slice(0,500),status:'open',at:Date.now()});save();
+  if(f.get('block'))blockUser(id);else closeModal();toast('Report sent. Thank you for looking out for others.');return false}
+
+/* =====================================================================
+   MEMBER APP: views
+   ===================================================================== */
+function userShell(r,m){
+  const page=r[1]||'discover';const lk=likesToMe(m).length,un=myMatches(m).reduce((a,x)=>a+x.unread,0);
+  const nav=[['discover','compass','Discover'],['likes','heart','Likes',lk],['matches','chat','Matches',un],['credits','spark','Credits'],['profile','user','Profile']];
+  const views={discover:discoverView,likes:likesView,matches:matchesView,chat:chatView,credits:creditsView,profile:profileView,safety:safetyView};
+  const on=page==='chat'?'matches':page==='safety'?'profile':page;
+  return `${db.settings.announcement?`<div class="banner">${esc(db.settings.announcement)}</div>`:''}
+  <div class="shell"><div class="appbar">${logo('#/app/discover')}${creditPill(m)}</div><nav class="rail" aria-label="Main">${logo('#/app/discover')}
+    ${nav.map(n=>`<a class="n ${on===n[0]?'on':''}" href="#/app/${n[0]}">${ic(n[1])}<span>${n[2]}</span>${n[3]?`<span class="badge">${n[3]}</span>`:''}</a>`).join('')}
+    <div class="bottom"><div class="who">${photo(m)}<div><b>${esc(m.name)}</b><div class="small" style="color:var(--gold)">${isPremium(m)?'Premium, ':''}${m.credits} credits</div></div></div>
+      <a class="n" href="#/app/safety" style="padding-left:0">${ic('shield')}Safety guide</a><a class="n" href="#" onclick="logout();return false" style="padding-left:0">${ic('logout')}Log out</a></div>
+  </nav><main class="view">${(views[page]||discoverView)(m,r)}</main></div>`;
+}
+const creditPill=m=>`<a class="pill" href="#/app/credits">${ic('spark')}${m.credits} credits</a>`;
+function ringsCompat(c,name){return `<div class="compat">${RINGS('#7B1E3C','#9A6E22',3)}<div><div class="pct">${c.score}% in step</div><div class="small muted">${[c.sameIntent?'you want the same thing':'',c.sameCity?'same city':'',c.shared.length?c.shared.length+' shared interest'+(c.shared.length>1?'s':''):''].filter(Boolean).join(', ')||'opposites sometimes work'}</div></div></div>`}
+
+function discoverView(m){
+  if(m.status==='paused')return `<header><h1>Discover</h1></header><div class="empty"><h2>Your profile is paused</h2><p class="muted">Nobody new can see you and Discover is switched off. Your matches and chats are still here.</p><button class="btn" onclick="togglePause()">Resume my profile</button></div>`;
+  const list=candidates(m),c=list[0],ls=likeState(m),now=Date.now();
+  const status=[isPremium(m)?`<span class="tag gold">${ic('spark')}Premium <span data-until="${m.premiumUntil}">${left(m.premiumUntil)}</span></span>`:'',m.spotlightUntil>now?`<span class="tag gold">${ic('star')}Spotlight <span data-until="${m.spotlightUntil}">${left(m.spotlightUntil)}</span></span>`:'',m.boostUntil>now?`<span class="tag gold">${ic('bolt')}Boost <span data-until="${m.boostUntil}">${left(m.boostUntil)}</span></span>`:'',m.incognitoUntil>now?`<span class="tag grey">${ic('lock')}Private mode</span>`:''].join('');
+  const head=`<header><div><h1>Discover</h1><p class="muted">${isPremium(m)?'Unlimited likes with Premium':ls.left+' of '+ls.limit+' likes left today'}</p></div><div class="row wrap">${status}<button class="btn ghost sm" onclick="filterForm()">${ic('sliders')}Filters</button>${m.boostUntil>now?'':`<button class="btn gold sm" onclick="activate('boost')">${ic('bolt')}Boost, ${db.settings.prices.boost}</button>`}${creditPill(m)}</div></header>`;
+  if(!c)return head+`<div class="empty"><h2>You have seen everyone who fits</h2><p class="muted">Widen your filters, or take a second look at the people you passed on.</p><div class="row" style="justify-content:center"><button class="btn" onclick="filterForm()">Change filters</button><button class="btn ghost" onclick="resetPasses()">Review passes</button></div></div>`;
+  const cp=compat(m,c),theirs=db.swipes.find(s=>s.from===c.id&&s.to===m.id&&s.type!=='pass');
+  return head+`<div class="discover">
+    <div><article class="dcard">
+      <div style="position:relative"><span class="stamp yes">Like</span><span class="stamp no">Pass</span>${photo(c)}<div class="top">${verifiedTag(c)}${theirs&&theirs.type==='super'?`<span class="tag gold">${ic('star')}Super Liked you</span>`:''}</div>
+        <div class="over"><h2>${esc(c.name)}, ${age(c.dob)}</h2><div>${ic('pin')} ${esc(c.city)}${c.job?', '+esc(c.job):''}</div></div></div>
+      <div class="actions">
+        <button class="rnd sm" title="${isPremium(m)?'Rewind':'Rewind, '+db.settings.prices.rewind+' credits'}" aria-label="Rewind last choice" onclick="rewind()">${ic('undo')}</button>
+        <button class="rnd pass" title="Pass" aria-label="Pass" onclick="swipe('pass')">${ic('x')}</button>
+        <button class="rnd like" title="Like" aria-label="Like" onclick="swipe('like')">${ic('heart')}</button>
+        <button class="rnd sup" title="Super Like, ${db.settings.prices.superlike} credits" aria-label="Super Like" onclick="swipe('super')">${ic('star')}</button>
+        <button class="rnd sm" title="Report or block" aria-label="Report or block" onclick="moreMenu('${c.id}')">${ic('flag')}</button>
+      </div></article>
+      <p class="small muted center" style="margin-top:.75rem">${list.length-1} more ${list.length-1===1?'person':'people'} after ${esc(c.name)}</p></div>
+    <div class="detail">
+      <div class="card"><div class="row wrap" style="gap:.4rem"><span class="tag">${ic('heart')}Looking for ${esc(c.intent.toLowerCase())}</span>${bothOpen(m,c)?`<span class="tag ok">${ic('check')}${OPEN_LABEL}, like you</span>`:''}</div><div style="margin-top:1rem">${ringsCompat(cp,c.name)}</div></div>
+      ${theirs&&theirs.note?`<div class="card" style="background:var(--brass-l);border-color:#E6D3A8"><b>${esc(c.name)} wrote to you</b><p style="margin-top:.3rem">${esc(theirs.note)}</p></div>`:''}
+      <div class="card"><p>${esc(c.bio)}</p></div>
+      ${c.prompts.map((p,i)=>`<div class="prompt"><div class="q">${esc(p.q)}</div><div class="a">${esc(p.a)}</div><button class="rnd" title="Like this answer" aria-label="Like this answer with a note" onclick="noteForm('${c.id}',${i})">${ic('heart')}</button></div>`).join('')}
+      <div class="chips">${youngerChip(c)}${c.interests.map(i=>`<span class="chip ${cp.shared.includes(i)?'shared':''}">${esc(i)}</span>`).join('')}</div>
+    </div></div>`;
+}
+function noteForm(id,i){const c=U(id),p=c.prompts[i];modal(`<form onsubmit="event.preventDefault();swipe(this.sup.checked?'super':'like',this.note.value.trim());return false" class="stack"><div><h2>Like ${esc(c.name)}'s answer</h2><p class="muted">${esc(p.q)}: “${esc(p.a)}”</p></div>
+  <label class="f"><span>Add a note, optional</span><textarea name="note" maxlength="200" placeholder="What caught your eye?"></textarea></label>
+  <label class="row small"><input type="checkbox" name="sup"><span>Send as a Super Like so they see it first, ${db.settings.prices.superlike} credits</span></label>
+  <div class="row"><button class="btn">Send like</button><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button></div></form>`)}
+function moreMenu(id){const u=U(id);modal(`<h2>${esc(u.name)}</h2><p class="muted">Something not right? Reports are reviewed by a moderator.</p><div class="stack" style="margin-top:1.25rem"><button class="btn block" onclick="reportForm('${id}')">${ic('flag')}Report</button><button class="btn ghost block" onclick="blockUser('${id}')">Block</button><button class="btn ghost block" onclick="closeModal()">Cancel</button></div>`)}
+function filterForm(){const f=me().filters;modal(`<form onsubmit="return saveFilters(event)" class="stack"><h2>Filters</h2>
+  <div class="grid2"><label class="f"><span>Youngest</span><input type="number" name="min" min="18" max="99" value="${f.min}"></label><label class="f"><span>Oldest</span><input type="number" name="max" min="18" max="99" value="${f.max}"></label></div>
+  <label class="f"><span>Looking for</span><select name="intent"><option value="">Any long-term intention</option>${opt(INTENTS.map(i=>[i,i]),f.intent)}</select></label>
+  <label class="row"><input type="checkbox" name="verified" ${f.verified?'checked':''}><span>Verified members only</span></label>
+  <label class="row"><input type="checkbox" name="youngerOnly" ${f.youngerOnly?'checked':''}><span>Only show members who are open to dating someone younger</span></label>
+  ${me().openHiv?`<label class="row" style="align-items:flex-start"><input type="checkbox" name="openOnly" ${f.openOnly?'checked':''} style="margin-top:.3rem"><span>Only show members who are also open to dating someone living with HIV</span></label>`:''}
+  <div class="row"><button class="btn">Apply filters</button><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button></div></form>`)}
+function saveFilters(e){e.preventDefault();const f=new FormData(e.target);let a=Math.max(18,+f.get('min')||18),b=Math.min(99,+f.get('max')||99);if(a>b)[a,b]=[b,a];me().filters={min:a,max:b,intent:f.get('intent'),verified:!!f.get('verified'),openOnly:!!f.get('openOnly'),youngerOnly:!!f.get('youngerOnly')};save();closeModal();render();return false}
+
+function likesView(m){
+  const list=likesToMe(m),prem=isPremium(m),open=prem||m.revealUntil>Date.now();
+  const head=`<header><div><h1>Likes</h1><p class="muted">${list.length?list.length+' '+(list.length===1?'person has':'people have')+' liked you':'People who like you appear here'}</p></div><div class="row wrap">${prem?`<span class="tag gold">${ic('spark')}Revealed with Premium</span>`:open?`<span class="tag gold">${ic('eye')}Revealed for <span data-until="${m.revealUntil}">${left(m.revealUntil)}</span></span>`:''}${creditPill(m)}</div></header>`;
+  if(!list.length)return head+`<div class="empty"><h2>No likes waiting</h2><p class="muted">A boost puts your profile in front of more people for the next half hour.</p><button class="btn gold" onclick="activate('boost')">${ic('bolt')}Boost for ${db.settings.prices.boost} credits</button></div>`;
+  return head+(open?'':`<div class="card row between wrap" style="margin-bottom:1.25rem;background:var(--brass-l);border-color:#E6D3A8"><div><b>See who they are</b><p class="small">Unblur everyone here for 24 hours, or keep meeting them one at a time in Discover.</p></div><button class="btn gold" onclick="activate('reveal')">${ic('eye')}Reveal for ${db.settings.prices.reveal} credits</button></div>`)+
+  `<div class="people">${list.map(({s,u})=>open?`<div class="person">${photo(u)}<div class="in"><b>${esc(u.name)}, ${age(u.dob)}</b> ${s.type==='super'?`<span class="tag gold">${ic('star')}Super</span>`:''}<div class="small muted">${esc(u.city)}</div>${s.note?`<p class="small" style="margin-top:.4rem">“${esc(s.note)}”</p>`:''}<div class="row"><button class="btn sm grow" onclick="doSwipe('${u.id}','like')">Like back</button><button class="btn ghost sm" aria-label="Pass" onclick="doSwipe('${u.id}','pass')">${ic('x')}</button></div></div></div>`
+    :`<div class="person">${photo(u,'blur')}<div class="in"><b>${age(u.dob)}, ${esc(u.city)}</b> ${s.type==='super'?`<span class="tag gold">${ic('star')}Super</span>`:''}<div class="small muted">Liked you ${ago(s.at)}</div></div></div>`).join('')}</div>`;
+}
+
+function matchesView(m){
+  const list=myMatches(m);
+  const head=`<header><div><h1>Matches</h1><p class="muted">${list.length?'Conversations with people who said yes too':'Mutual likes open a conversation here'}</p></div>${creditPill(m)}</header>`;
+  if(!list.length)return head+`<div class="empty"><h2>No matches yet</h2><p class="muted">Like a few people in Discover. When someone likes you back, the chat opens here.</p><a class="btn" href="#/app/discover">Go to Discover</a></div>`;
+  return head+`<div class="mlist" style="max-width:720px">${list.map(x=>`<a href="#/app/chat/${x.m.id}">${photo(x.o)}<div class="grow"><div class="row" style="gap:.4rem"><b>${esc(x.o.name)}</b>${x.o.verified==='verified'?`<span style="color:var(--sage)">${ic('shield')}</span>`:''}</div><div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.last?(x.last.from===m.id?'You: ':'')+esc(x.last.text):'You matched '+ago(x.m.at)+'. Say hello.'}</div></div><div class="small muted">${x.last?ago(x.last.at):''}</div>${x.unread?'<span class="dot" aria-label="Unread"></span>':''}</a>`).join('')}</div>`;
+}
+function chatView(m,r){
+  const mt=db.matches.find(x=>x.id===r[2]&&(x.a===m.id||x.b===m.id));const o=mt&&U(mt.a===m.id?mt.b:mt.a);
+  if(!mt||!o)return `<div class="empty"><h2>This conversation has ended</h2><a class="btn" href="#/app/matches">Back to matches</a></div>`;
+  markRead(mt.id);
+  const ms=db.messages.filter(g=>g.matchId===mt.id),receipts=isPremium(m)||m.receiptsUntil>Date.now();
+  const lastMine=[...ms].reverse().find(g=>g.from===m.id);
+  const ice=ms.length?'':`<div class="ice">${[o.prompts[0]?`About "${o.prompts[0].a.slice(0,40)}${o.prompts[0].a.length>40?'…':''}", tell me more?`:null,compat(m,o).shared[0]?`I see we both like ${compat(m,o).shared[0].toLowerCase()}. What got you into it?`:null,`What does a good Sunday look like for you?`].filter(Boolean).map(t=>`<button type="button" class="chip" onclick="useIce(this.textContent)">${esc(t)}</button>`).join('')}</div>`;
+  return `<div class="chat"><div class="head"><a href="#/app/matches" class="btn ghost sm" aria-label="Back to matches">${ic('back')}</a>${photo(o)}<div class="grow"><b>${esc(o.name)}, ${age(o.dob)}</b> ${verifiedTag(o)}<div class="small muted">${esc(o.intent)}</div></div><button class="btn ghost sm" onclick="viewProfile('${o.id}')">Profile</button><button class="btn ghost sm" aria-label="Unmatch, report or block" onclick="chatMenu('${mt.id}','${o.id}')">${ic('flag')}</button></div>
+    <div class="msgs">${ms.length?'':`<p class="center muted" style="margin:auto">You matched ${ago(mt.at)}. Someone has to go first.</p>`}${ms.map(g=>`<div class="msg ${g.from===m.id?'me':''}">${esc(g.text)}</div>`).join('')}${lastMine&&lastMine===ms[ms.length-1]?(receipts?`<div class="seen">${lastMine.readAt?'Seen':'Delivered'}</div>`:''):''}</div>
+    ${ice}<form onsubmit="return sendMsg(event,'${mt.id}')"><input type="text" name="text" placeholder="Write a message" maxlength="1000" autocomplete="off" aria-label="Message"><button class="btn" aria-label="Send">${ic('send')}</button></form></div>
+    ${receipts?'':`<p class="small muted" style="max-width:720px;margin-top:.6rem">Want to know when ${esc(o.name)} has read it? <button class="link" onclick="activate('receipts')">Turn on read receipts for ${db.settings.prices.receipts} credits</button></p>`}`;
+}
+function chatMenu(mid,oid){modal(`<h2>Conversation options</h2><div class="stack" style="margin-top:1rem"><button class="btn ghost block" onclick="unmatch('${mid}')">Unmatch</button><button class="btn ghost block" onclick="reportForm('${oid}')">${ic('flag')}Report</button><button class="btn danger block" onclick="blockUser('${oid}')">Block</button><button class="btn ghost block" onclick="closeModal()">Cancel</button></div>`)}
+function profileBody(u,viewer){const cp=viewer&&viewer.id!==u.id&&viewer.role==='user'?compat(viewer,u):null;
+  return `<div class="stack"><div class="row" style="align-items:flex-start">${photo(u,'uavatar" style="width:96px;height:96px;border-radius:20px')}<div><h2>${esc(u.name)}, ${age(u.dob)}</h2><p class="muted">${esc(u.city)}${u.job?', '+esc(u.job):''}</p><div class="row wrap" style="margin-top:.4rem;gap:.4rem">${verifiedTag(u)}<span class="tag">${esc(u.intent)}</span>${bothOpen(viewer,u)?`<span class="tag ok">${ic('check')}${OPEN_LABEL}, like you</span>`:viewer&&viewer.id===u.id&&u.openHiv?`<span class="tag grey">${ic('lock')}${OPEN_LABEL}: hidden, shown only to members who ticked it too</span>`:''}</div></div></div>
+  ${cp?ringsCompat(cp):''}<p>${esc(u.bio)}</p>${u.prompts.map(p=>`<div class="prompt"><div class="q">${esc(p.q)}</div><div class="a" style="margin-right:0">${esc(p.a)}</div></div>`).join('')}<div class="chips">${youngerChip(u)}${u.interests.map(i=>`<span class="chip ${cp&&cp.shared.includes(i)?'shared':''}">${esc(i)}</span>`).join('')}</div></div>`}
+function viewProfile(id){const u=U(id);if(u)modal(profileBody(u,me())+`<button class="btn ghost block" style="margin-top:1.25rem" onclick="closeModal()">Close</button>`)}
+
+function openStore(msg){const m=me();modal(`<h2>Get credits</h2><p class="muted">${msg?esc(msg)+' ':''}Pick a pack and it is added to your balance straight away.</p>
+  <div class="price-grid" style="grid-template-columns:1fr 1fr;margin-top:1.25rem">${packsHtml()}</div>
+  <p class="small muted" style="margin-top:1rem">Demo checkout: no card is needed and nothing is charged.</p><button class="btn ghost block" style="margin-top:.75rem" onclick="closeModal()">Not now</button>`)}
+const packsHtml=()=>db.settings.packs.map(p=>`<button class="pack pick" onclick="buy('${p.id}')"><div class="n">${p.credits}</div><div class="muted small">credits, ${esc(p.name)}</div><div style="margin-top:.8rem;font-weight:700">${money(p.price)}</div><div class="small muted">${money((p.price/p.credits).toFixed(2))} per credit</div></button>`).join('');
+function creditsView(m){
+  const now=Date.now(),tx=db.tx.filter(t=>t.userId===m.id).sort((a,b)=>b.at-a.at);
+  return `<header><div><h1>Credits</h1><p class="muted">Spend them on being seen sooner. Everything else on STPORA is free.</p></div></header>
+  <div class="stack" style="max-width:980px">
+  <div class="balance"><svg class="rings" viewBox="0 0 76 52"><circle cx="26" cy="26" r="22" fill="none" stroke="#E9B7C3" stroke-width="1"/><circle cx="50" cy="26" r="22" fill="none" stroke="#D6AE62" stroke-width="1"/></svg><div><div class="small" style="color:#CDBECB">Your balance</div><div class="num">${m.credits}</div><div class="small" style="color:#CDBECB">credits</div></div><button class="btn light" onclick="openStore()">${ic('spark')}Buy credits</button></div>
+  <div class="card row between wrap" style="background:var(--brass-l);border-color:#E6D3A8"><div style="max-width:34rem"><h2 style="font-size:1.5rem">Premium ${isPremium(m)?`<span class="tag ok">On, <span data-until="${m.premiumUntil}">${left(m.premiumUntil)}</span> left</span>`:''}</h2><p class="small" style="margin-top:.3rem">${PERKS.join('. ')}.</p></div><div class="row wrap"><button class="btn gold sm" onclick="buyPremium(7)">7 days, ${db.settings.prices.premium7} credits</button><button class="btn gold sm" onclick="buyPremium(30)">30 days, ${db.settings.prices.premium30} credits</button></div></div>
+  <h2 style="font-size:1.5rem;margin-top:2rem">Buy a pack</h2>
+  <div class="price-grid" style="margin-top:0">${packsHtml()}</div>
+  <p class="small muted">Demo checkout: clicking a pack adds the credits immediately, with no card details.</p>
+  <h2 style="font-size:1.5rem;margin-top:2rem">Use your credits</h2>
+  <div class="feat">${FEATURES.map(f=>{const act=f.field&&m[f.field]>now;return `<div class="card"><div class="row between"><div class="ico">${ic(f.icon)}</div>${act?`<span class="tag ok">On, <span data-until="${m[f.field]}">${left(m[f.field])}</span> left</span>`:''}</div><h3>${esc(f.name)}</h3><p class="muted small">${esc(f.desc)}</p><p class="small"><b>${db.settings.prices[f.k]} credits</b> <span class="muted">for ${f.unit}</span></p>${f.passive?`<a class="btn ghost sm" href="#/app/discover">Use in Discover</a>`:`<button class="btn sm ${act?'ghost':''}" onclick="activate('${f.k}')">${act?'Add more time':'Turn on'}</button>`}</div>`}).join('')}</div>
+  <h2 style="font-size:1.5rem;margin-top:2rem">History</h2>
+  ${tx.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Item</th><th>Credits</th><th>Paid</th></tr></thead><tbody>${tx.slice(0,40).map(t=>`<tr><td>${dateStr(t.at)}</td><td>${esc(t.label)}</td><td class="${t.credits>0?'plus':'minus'}">${t.credits>0?'+':''}${t.credits}</td><td>${t.amount?money(t.amount):''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Nothing yet.</p>'}
+  </div>`;
+}
+
+let editInts=null;
+function profileView(m){
+  editInts=m.interests.slice();
+  const v={none:`<button type="button" class="btn ghost sm" onclick="requestVerify()">${ic('shield')}Apply for verification</button>`,pending:`<span class="tag grey">Verification under review</span>`,declined:`<p class="small muted" style="margin-bottom:.5rem">Your last verification request was declined. Add a clear photo of yourself and apply again.</p><button type="button" class="btn ghost sm" onclick="requestVerify()">${ic('shield')}Apply again</button>`,verified:`<span class="tag ok">${ic('shield')}Verified</span>`}[m.verified];
+  return `<header><div><h1>Your profile</h1><p class="muted">This is what people see in Discover.</p></div><button class="btn ghost sm" onclick="viewProfile('${m.id}')">${ic('eye')}Preview</button></header>
+  <div class="profile"><div class="stack">
+      ${photo(m,'big')}
+      <label class="btn ghost block">${ic('camera')}${m.photo?'Change photo':'Add a photo'}<input type="file" accept="image/*" hidden onchange="readPhoto(this,x=>{me().photo=x;save();render();toast('Photo saved.')})"></label>
+      <div>${v}</div>
+      <div class="card stack" style="padding:1.1rem"><b>Account</b>
+        <button class="btn ghost sm block" onclick="togglePause()">${m.status==='paused'?'Resume my profile':'Pause my profile'}</button>
+        <a class="btn ghost sm block" href="#/app/safety">${ic('shield')}Safety guide</a>
+        <button class="btn ghost sm block" onclick="downloadJson('stpora-my-data.json',myData())">Download my data</button>
+        <button class="btn ghost sm block mobile-only" onclick="logout()">${ic('logout')}Log out</button>
+        <button class="btn danger sm block" onclick="deleteSelf()">Delete my account</button></div>
+    </div>
+    <form class="card stack" onsubmit="return saveProfile(event)">
+      <div class="grid2"><label class="f"><span>First name</span><input type="text" name="name" required maxlength="30" value="${esc(m.name)}"></label><label class="f"><span>What I do</span><input type="text" name="job" maxlength="40" value="${esc(m.job)}"></label></div>
+      <div class="grid2"><label class="f"><span>City</span><select name="city">${opt(CITIES.map(i=>[i,i]),m.city)}</select></label><label class="f"><span>I am looking for</span><select name="intent">${opt(INTENTS.map(i=>[i,i]),m.intent)}</select></label></div>
+      <div class="grid2"><label class="f"><span>I am a</span><select name="gender">${opt([['woman','Woman'],['man','Man'],['nonbinary','Non-binary person']],m.gender)}</select></label><label class="f"><span>Show me</span><select name="seeking">${opt([['men','Men'],['women','Women'],['everyone','Everyone']],m.seeking)}</select></label></div>
+      <label class="f"><span>About me</span><textarea name="bio" maxlength="300" required>${esc(m.bio)}</textarea><span class="small muted" style="font-weight:400;margin-top:.3rem">Please keep health and medical details out of your public profile.</span></label>
+      ${[0,1].map(i=>`<div class="grid2"><label class="f"><span>Prompt ${i+1}</span><select name="q${i}">${opt(PROMPTS.map(p=>[p,p]),m.prompts[i]?m.prompts[i].q:PROMPTS[i])}</select></label><label class="f"><span>Your answer</span><input type="text" name="a${i}" maxlength="120" value="${esc(m.prompts[i]?m.prompts[i].a:'')}"></label></div>`).join('')}
+      <div><label class="f"><span>Interests</span></label><div class="chips">${INTERESTS.map(i=>`<button type="button" class="chip ${editInts.includes(i)?'on':''}" onclick="toggleChip(this,editInts,'${esc(i)}')">${esc(i)}</button>`).join('')}</div></div>
+      ${youngerBox(m.openYounger)}
+      ${openBox(m.openHiv)}
+      <div><button class="btn">Save changes</button></div>
+    </form></div>`;
+}
+function saveProfile(e){e.preventDefault();const f=new FormData(e.target),m=me();
+  if(editInts.length<3){toast('Keep at least three interests.');return false}
+  Object.assign(m,{name:String(f.get('name')).trim(),job:f.get('job'),city:f.get('city'),intent:f.get('intent'),gender:f.get('gender'),seeking:f.get('seeking'),bio:f.get('bio'),interests:editInts.slice(),openHiv:!!f.get('openHiv'),openYounger:!!f.get('openYounger'),
+    prompts:[0,1].map(i=>({q:f.get('q'+i),a:String(f.get('a'+i)).trim()})).filter(p=>p.a)});
+  if(!m.openHiv)m.filters.openOnly=false;
+  save();render();toast('Changes saved.');return false}
+function requestVerify(){modal(`<form class="stack" onsubmit="event.preventDefault();const m=me();m.verified='pending';m.verifyNote=this.note.value.trim();save();closeModal();render();toast('Application sent.')"><div><h2>Apply for verification</h2><p class="muted">Verification is optional. An admin checks that your profile is a real person and matches your photo, then approves or declines. In the full product this step asks for a live selfie.</p></div>${me().photo?'':'<p class="small" style="color:var(--danger)">You have not added a photo yet. Applications without one are usually declined.</p>'}<label class="f"><span>Anything the admin should know, optional</span><textarea name="note" maxlength="200"></textarea></label><div class="row"><button class="btn">Send application</button><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button></div></form>`)}
+function togglePause(){const m=me();m.status=m.status==='paused'?'active':'paused';save();render();toast(m.status==='paused'?'Profile paused.':'Profile resumed.')}
+function myData(){const m=me();const u=Object.assign({},m);delete u.password;return {profile:u,matches:db.matches.filter(x=>x.a===m.id||x.b===m.id),messages:db.messages.filter(g=>g.from===m.id),transactions:db.tx.filter(t=>t.userId===m.id)}}
+function downloadJson(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function removeUser(id){db.users=db.users.filter(u=>u.id!==id);db.swipes=db.swipes.filter(s=>s.from!==id&&s.to!==id);const ms=db.matches.filter(x=>x.a===id||x.b===id).map(x=>x.id);db.matches=db.matches.filter(x=>!ms.includes(x.id));db.messages=db.messages.filter(g=>!ms.includes(g.matchId));db.users.forEach(u=>u.blocked=u.blocked.filter(b=>b!==id))}
+function deleteSelf(){modal(`<h2>Delete your account?</h2><p class="muted">Your profile, matches and messages are removed for good. Unused credits are lost. If you only need a break, pause your profile instead.</p><div class="row wrap" style="margin-top:1.25rem"><button class="btn danger" onclick="const i=me().id;db.session.userId=null;removeUser(i);save();closeModal();go('/');toast('Account deleted.')">Delete my account</button><button class="btn ghost" onclick="closeModal()">Keep my account</button></div>`)}
+function safetyView(){return `<header><div><h1>Safety guide</h1><p class="muted">A few habits that keep meeting new people enjoyable.</p></div></header>
+  <div class="stack" style="max-width:680px">
+  ${[['Keep the conversation here at first','Stay on STPORA until you trust the person. Moderators can only act on what happens in the app.'],['Never send money','Nobody you have not met needs airtime, a loan, a gift card or help with a fee. Report anyone who asks.'],['Meet in public, tell a friend','Choose a busy place for a first date, arrange your own transport, and share the plan with someone you trust.'],['Your health information is yours to share','You never need to state your HIV status or any other health condition on STPORA, and we never ask for it. If and when you tell a match is your decision, in a private conversation. Never pass on or screenshot what another member tells you about their health. It can be reported, and it leads to the account being disabled.'],['Look for the verified badge','It means a moderator has reviewed the profile. It is a good sign, not a guarantee.'],['Block and report freely','You do not owe anyone an explanation. Reports are confidential.']].map(x=>`<div class="card"><h3 style="font-size:1.25rem;margin-bottom:.3rem">${x[0]}</h3><p class="muted">${x[1]}</p></div>`).join('')}
+  <p class="muted">If you are in immediate danger, contact your local emergency services.</p></div>`}
+
+/* =====================================================================
+   ADMIN + SUPER USER
+   ===================================================================== */
+const canManage=(actor,t)=>actor.role==='super'?t.id!==actor.id:(actor.role==='admin'&&t.role==='user');
+function adminShell(r,m){
+  const page=r[1]||'overview',sup=m.role==='super';
+  const openR=db.reports.filter(x=>x.status==='open').length,pend=db.users.filter(u=>u.verified==='pending').length;
+  const nav=[['overview','chart','Overview'],['members','users','Members'],['reports','flag','Reports',openR],['verification','shield','Verification',pend],['payments','card','Payments']];
+  if(sup)nav.push(['team','lock','Team'],['settings','gear','Settings'],['activity','list','Activity log']);
+  const views={overview:adOverview,members:adMembers,reports:adReports,verification:adVerify,payments:adPayments,team:adTeam,settings:adSettings,activity:adActivity};
+  const fn=(!sup&&['team','settings','activity'].includes(page))?adOverview:(views[page]||adOverview);
+  return `<div class="shell"><div class="appbar">${logo('#/admin/overview')}<span class="tag gold">${sup?'Super user':'Admin'}</span></div><nav class="rail" aria-label="Admin">${logo('#/admin/overview')}
+    ${nav.map(n=>`<a class="n ${page===n[0]?'on':''}" href="#/admin/${n[0]}">${ic(n[1])}<span>${n[2]}</span>${n[3]?`<span class="badge">${n[3]}</span>`:''}</a>`).join('')}
+    <div class="bottom"><div class="who">${photo(m)}<div><b>${esc(m.name)}</b><div class="small" style="color:var(--gold)">${sup?'Super user':'Admin'}</div></div></div><a class="n" href="#" onclick="logout();return false" style="padding-left:0">${ic('logout')}Log out</a></div>
+  </nav><main class="view">${fn(m)}<p class="mobile-only" style="margin-top:2rem"><button class="btn ghost sm" onclick="logout()">${ic('logout')}Log out</button></p></main></div>`;
+}
+function adOverview(m){
+  const users=db.users.filter(u=>u.role==='user'),now=Date.now();
+  const rev=db.tx.filter(t=>t.type==='purchase').reduce((a,t)=>a+t.amount,0),sold=db.tx.filter(t=>t.type==='purchase').reduce((a,t)=>a+t.credits,0),spent=-db.tx.filter(t=>t.type==='spend').reduce((a,t)=>a+t.credits,0);
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(now-(6-i)*DAY);const k=d.toDateString();return {l:d.toLocaleDateString(undefined,{weekday:'short'}),n:users.filter(u=>new Date(u.createdAt).toDateString()===k).length}});
+  const mx=Math.max(1,...days.map(d=>d.n));
+  const st=(n,l)=>`<div class="stat"><b>${n}</b><span class="muted small">${l}</span></div>`;
+  return `<header><div><h1>Overview</h1><p class="muted">Signed in as ${m.role==='super'?'super user':'admin'}. Figures come from this browser's demo data.</p></div></header>
+  <div class="stats">${st(users.length,'Members')}${st(users.filter(u=>u.verified==='verified').length,'Verified members')}${st(db.matches.length,'Matches made')}${st(db.messages.length,'Messages sent')}${st(money(rev),'Credit sales, simulated')}${st(sold,'Credits sold')}${st(spent,'Credits spent')}${st(users.filter(u=>u.boostUntil>now||u.spotlightUntil>now).length,'Boosted right now')}${m.role==='super'?st(users.filter(u=>u.openHiv).length,'Chose the private open-to-HIV preference (total only)'):''}</div>
+  <div class="grid2" style="margin-top:1.5rem;align-items:start">
+    <div class="card"><h3 style="font-size:1.25rem">New members, last 7 days</h3><div class="bars">${days.map(d=>`<div><span>${d.n}</span><i style="height:${d.n/mx*100}%"></i><span>${d.l}</span></div>`).join('')}</div></div>
+    <div class="card stack"><h3 style="font-size:1.25rem">Needs attention</h3>
+      <a class="row between" href="#/admin/reports" style="text-decoration:none"><span>${ic('flag')} Open reports</span><span class="tag ${db.reports.some(x=>x.status==='open')?'bad':'grey'}">${db.reports.filter(x=>x.status==='open').length}</span></a>
+      <a class="row between" href="#/admin/verification" style="text-decoration:none"><span>${ic('shield')} Verification requests</span><span class="tag grey">${users.filter(u=>u.verified==='pending').length}</span></a>
+      <a class="row between" href="#/admin/members" style="text-decoration:none"><span>${ic('users')} Disabled accounts</span><span class="tag grey">${users.filter(u=>u.status==='suspended').length}</span></a></div>
+  </div>`;
+}
+let memberQ='',memberAge='',memberSort='';
+function roleTag(u){return u.role==='super'?'<span class="tag gold">Super user</span>':u.role==='admin'?'<span class="tag">Admin</span>':''}
+function statusTag(u){return u.status==='suspended'?'<span class="tag bad">Disabled</span>':u.status==='paused'?'<span class="tag grey">Paused</span>':'<span class="tag ok">Active</span>'}
+function memberRows(){const q=memberQ.toLowerCase();let list=db.users.filter(u=>u.role==='user'&&(!q||(u.name+' '+u.email+' '+u.city).toLowerCase().includes(q))&&(!memberAge||(memberAge==='under'?age(u.dob)<40:age(u.dob)>=40)));
+  if(memberSort)list.sort((a,b)=>memberSort==='young'?age(a.dob)-age(b.dob):age(b.dob)-age(a.dob));
+  return list.map(u=>`<tr><td><div class="row">${photo(u,'uavatar')}<div><b>${esc(u.name)}</b> ${u.demo?'<span class="tag grey">Sample</span>':''}<div class="small muted">${esc(u.email)}</div></div></div></td><td style="white-space:nowrap"><b>${age(u.dob)}</b><div class="small muted">${dateStr(new Date(u.dob).getTime())}</div></td><td>${esc(u.city)}</td><td>${statusTag(u)}</td><td>${u.verified==='verified'?'<span class="tag ok">Verified</span>':u.verified==='pending'?'<span class="tag grey">Pending</span>':''}</td><td>${u.credits}</td><td style="white-space:nowrap">${dateStr(u.createdAt)}</td><td><div class="row" style="gap:.4rem"><button class="btn ghost sm" onclick="adUser('${u.id}')">Manage</button><button class="btn ${u.status==='suspended'?'ghost':'danger'} sm" onclick="adSet('${u.id}','status','${u.status==='suspended'?'active':'suspended'}')">${u.status==='suspended'?'Enable':'Disable'}</button></div></td></tr>`).join('')||'<tr><td colspan="8" class="muted">No members match.</td></tr>'}
+const memberRefresh=()=>document.getElementById('mrows').innerHTML=memberRows();
+function adMembers(){const us=db.users.filter(u=>u.role==='user');return `<header><div><h1>Members</h1><p class="muted">${us.length} member accounts, ${us.filter(u=>age(u.dob)<40).length} under 40, ${us.filter(u=>u.status==='suspended').length} disabled</p></div>
+  <div class="row wrap"><select aria-label="Filter by age" style="width:auto" onchange="memberAge=this.value;memberRefresh()">${opt([['','All ages'],['under','Under 40'],['over','40 and over']],memberAge)}</select><select aria-label="Sort by age" style="width:auto" onchange="memberSort=this.value;memberRefresh()">${opt([['','Newest first'],['young','Youngest first'],['old','Oldest first']],memberSort)}</select><input type="text" placeholder="Search name, email or city" aria-label="Search members" style="max-width:260px" value="${esc(memberQ)}" oninput="memberQ=this.value;memberRefresh()"></div></header>
+  <div class="tablewrap"><table><thead><tr><th>Member</th><th>Age</th><th>City</th><th>Status</th><th>Badge</th><th>Credits</th><th>Joined</th><th></th></tr></thead><tbody id="mrows">${memberRows()}</tbody></table></div>`}
+function adUser(id){const u=U(id),a=me();if(!u)return;const ok=canManage(a,u),sup=a.role==='super';
+  const reports=db.reports.filter(r=>r.against===id).length;
+  modal(`${u.role==='user'?profileBody(u,null):`<h2>${esc(u.name)}</h2>`}
+    <div class="card" style="margin-top:1.25rem"><div class="row wrap" style="gap:.5rem">${roleTag(u)}${statusTag(u)}<span class="tag grey">${u.credits} credits</span>${isPremium(u)?`<span class="tag gold">Premium until ${dateStr(u.premiumUntil)}</span>`:''}<span class="tag grey">${reports} report${reports===1?'':'s'} against</span></div><p class="small muted" style="margin-top:.5rem">${esc(u.email)}. ${u.role==='user'?'Age '+age(u.dob)+', born '+dateStr(new Date(u.dob).getTime())+'. ':''}Joined ${dateStr(u.createdAt)}.</p></div>
+    ${ok?`<div class="stack" style="margin-top:1.25rem">
+      <div class="row wrap">
+        <button class="btn ghost sm" onclick="adSet('${id}','status','${u.status==='suspended'?'active':'suspended'}')">${u.status==='suspended'?'Enable account':'Disable account'}</button>
+        ${u.role==='user'?`<button class="btn ghost sm" onclick="adSet('${id}','verified','${u.verified==='verified'?'none':'verified'}')">${u.verified==='verified'?'Remove badge':'Verify'}</button>`:''}
+        ${u.role==='user'?`<button class="btn ghost sm" onclick="adPremium('${id}')">Give 7 days of Premium</button>`:''}${sup&&u.role==='user'?`<button class="btn ghost sm" onclick="adSet('${id}','role','admin')">Make admin</button>`:''}
+        ${sup&&u.role==='admin'?`<button class="btn ghost sm" onclick="adSet('${id}','role','user')">Remove admin role</button>`:''}
+        ${sup?`<button class="btn danger sm" onclick="adDelete('${id}')">Delete account</button>`:''}
+      </div>
+      ${u.role==='user'?`<form class="row" onsubmit="return adGrant(event,'${id}')"><input type="number" name="n" placeholder="Credits to add or remove" aria-label="Credits to add or remove" required><button class="btn sm">Adjust credits</button></form>`:''}
+    </div>`:'<p class="muted small" style="margin-top:1rem">You do not have permission to change this account.</p>'}
+    <button class="btn ghost block" style="margin-top:1.25rem" onclick="closeModal()">Close</button>`,true)}
+function adSet(id,key,val){const u=U(id),a=me();if(!u||!canManage(a,u))return;if(key==='role'&&a.role!=='super')return;
+  u[key]=val;log({status:val==='suspended'?'Disabled account of':'Enabled account of',verified:val==='verified'?'Approved verification for':val==='declined'?'Declined verification for':'Removed badge from',role:val==='admin'?'Promoted to admin':'Removed admin role from'}[key],u.name);save();closeModal();render();toast('Saved.')}
+function adPremium(id){const u=U(id);if(!u||!canManage(me(),u))return;u.premiumUntil=Math.max(Date.now(),u.premiumUntil||0)+7*DAY;log('Gave 7 days of Premium',u.name);save();closeModal();render();toast('Premium added.')}
+function adGrant(e,id){e.preventDefault();const n=Math.trunc(+e.target.n.value),u=U(id);if(!n||!u||!canManage(me(),u))return false;const d=Math.max(-u.credits,n);u.credits+=d;db.tx.push({id:uid(),userId:id,type:'grant',credits:d,amount:0,label:'Adjusted by '+me().name,at:Date.now()});log((d>0?'Granted ':'Removed ')+Math.abs(d)+' credits',u.name);save();closeModal();render();toast('Credits adjusted.');return false}
+function adDelete(id){const u=U(id);if(!u||me().role!=='super'||u.id===me().id)return;modal(`<h2>Delete ${esc(u.name)}?</h2><p class="muted">The account, its matches and its messages are removed permanently.</p><div class="row" style="margin-top:1.25rem"><button class="btn danger" onclick="log('Deleted account','${esc(u.name)}');removeUser('${id}');save();closeModal();render();toast('Account deleted.')">Delete account</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>`)}
+function adReports(){const rs=db.reports;return `<header><div><h1>Reports</h1><p class="muted">${rs.filter(r=>r.status==='open').length} open</p></div></header>
+  ${rs.length?`<div class="tablewrap"><table><thead><tr><th>Reported</th><th>By</th><th>Reason</th><th>When</th><th>Status</th><th></th></tr></thead><tbody>${rs.map(r=>{const a=U(r.against),f=U(r.from);return `<tr><td><b>${a?esc(a.name):'Deleted account'}</b></td><td>${f?esc(f.name):'Deleted account'}</td><td>${esc(r.reason)}${r.details?`<div class="small muted">${esc(r.details)}</div>`:''}</td><td>${ago(r.at)}</td><td>${r.status==='open'?'<span class="tag bad">Open</span>':`<span class="tag grey">${r.status==='resolved'?'Action taken':'Dismissed'}</span>`}</td><td><div class="row" style="gap:.4rem">${a?`<button class="btn ghost sm" onclick="adUser('${a.id}')">View</button>`:''}${r.status==='open'?`${a&&a.status!=='suspended'&&canManage(me(),a)?`<button class="btn sm" onclick="adReport('${r.id}',true)">Disable</button>`:''}<button class="btn ghost sm" onclick="adReport('${r.id}',false)">Dismiss</button>`:''}</div></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty"><h2>No reports</h2><p class="muted">Reports from members appear here.</p></div>'}`}
+function adReport(id,suspend){const r=db.reports.find(x=>x.id===id);if(!r)return;const a=U(r.against);if(suspend&&a&&canManage(me(),a)){a.status='suspended';r.status='resolved';log('Disabled account after report',a.name)}else{r.status='dismissed';log('Dismissed report',a?a.name:'')}r.by=me().name;save();render();toast(suspend?'Account disabled.':'Report dismissed.')}
+function adVerify(){const ps=db.users.filter(u=>u.verified==='pending');return `<header><div><h1>Verification</h1><p class="muted">${ps.length} application${ps.length===1?'':'s'} waiting. Approve to give the badge, or decline.</p></div></header>
+  ${ps.length?`<div class="people">${ps.map(u=>`<div class="person">${photo(u)}<div class="in"><b>${esc(u.name)}, ${age(u.dob)}</b><div class="small muted">${esc(u.city)}${u.photo?'':'. No photo uploaded'}</div><div class="row"><button class="btn sm grow" onclick="adSet('${u.id}','verified','verified')">Approve</button><button class="btn ghost sm" onclick="adSet('${u.id}','verified','declined')">Decline</button></div>${u.verifyNote?`<p class="small" style="margin-top:.5rem">“${esc(u.verifyNote)}”</p>`:''}<button class="link small" style="margin-top:.5rem" onclick="adUser('${u.id}')">View profile</button></div></div>`).join('')}</div>`:'<div class="empty"><h2>All caught up</h2><p class="muted">New verification requests appear here.</p></div>'}`}
+function adPayments(){const tx=db.tx.slice().sort((a,b)=>b.at-a.at);return `<header><div><h1>Payments</h1><p class="muted">Credit purchases, spending and adjustments. Sales are simulated in this build.</p></div><button class="btn ghost sm" onclick="downloadJson('stpora-transactions.json',db.tx)">Export</button></header>
+  <div class="tablewrap"><table><thead><tr><th>Date</th><th>Member</th><th>Type</th><th>Item</th><th>Credits</th><th>Paid</th></tr></thead><tbody>${tx.slice(0,200).map(t=>{const u=U(t.userId);return `<tr><td>${dateStr(t.at)}</td><td>${u?esc(u.name):'Deleted account'}</td><td>${{purchase:'Purchase',spend:'Spend',grant:'Adjustment',bonus:'Bonus'}[t.type]}</td><td>${esc(t.label)}</td><td class="${t.credits>0?'plus':'minus'}">${t.credits>0?'+':''}${t.credits}</td><td>${t.amount?money(t.amount):''}</td></tr>`}).join('')}</tbody></table></div>`}
+function adTeam(m){const staff=db.users.filter(isStaff);return `<header><div><h1>Team</h1><p class="muted">Admins moderate members. Only a super user can change the team, prices and settings.</p></div><button class="btn sm" onclick="adNewAdmin()">Add an admin</button></header>
+  <div class="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>${staff.map(u=>`<tr><td><div class="row">${photo(u,'uavatar')}<b>${esc(u.name)}</b>${u.id===m.id?' <span class="muted">(you)</span>':''}</div></td><td>${esc(u.email)}</td><td>${roleTag(u)}</td><td>${statusTag(u)}</td><td>${u.id!==m.id?`<button class="btn ghost sm" onclick="adUser('${u.id}')">Manage</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted" style="margin-top:1rem">To promote an existing member, open them in Members and choose Make admin.</p>`}
+function adNewAdmin(){modal(`<form class="stack" onsubmit="return adCreateAdmin(event)"><h2>Add an admin</h2><label class="f"><span>Name</span><input type="text" name="name" required></label><label class="f"><span>Email</span><input type="email" name="email" required></label><label class="f"><span>Temporary password</span><input type="password" name="password" required minlength="6" autocomplete="new-password"></label><div class="err" id="err"></div><div class="row"><button class="btn">Add admin</button><button type="button" class="btn ghost" onclick="closeModal()">Cancel</button></div></form>`)}
+function adCreateAdmin(e){e.preventDefault();if(me().role!=='super')return false;const f=new FormData(e.target),em=String(f.get('email')).trim();if(db.users.some(u=>u.email.toLowerCase()===em.toLowerCase())){$('#err').textContent='That email is already in use.';return false}
+  db.users.push(blankUser({role:'admin',name:String(f.get('name')).trim(),email:em,password:f.get('password')}));log('Added admin',f.get('name'));save();closeModal();render();toast('Admin added.');return false}
+function adSettings(){const s=db.settings;return `<header><div><h1>Settings</h1><p class="muted">Prices and limits apply to every member immediately.</p></div></header>
+  <form class="stack" style="max-width:860px" onsubmit="return adSaveSettings(event)">
+    <div class="card stack"><h3 style="font-size:1.25rem">General</h3>
+      <div class="grid2"><label class="f"><span>Currency symbol</span><input type="text" name="currency" maxlength="4" required value="${esc(s.currency)}"></label><label class="f"><span>Free likes per day</span><input type="number" name="dailyLikes" min="1" required value="${s.dailyLikes}"></label></div>
+      <div class="grid2"><label class="f"><span>Welcome credits for new members</span><input type="number" name="welcomeCredits" min="0" required value="${s.welcomeCredits}"></label><label class="f"><span>Free Premium days for new members</span><input type="number" name="trialDays" min="0" required value="${s.trialDays}"></label></div><div class="grid2"><label class="f"><span>Premium, 7 days, in credits</span><input type="number" name="premium7" min="0" required value="${s.prices.premium7}"></label><label class="f"><span>Premium, 30 days, in credits</span><input type="number" name="premium30" min="0" required value="${s.prices.premium30}"></label></div><div><label class="f"><span>Announcement shown to members</span><input type="text" name="announcement" maxlength="160" value="${esc(s.announcement)}"></label></div></div>
+    <div class="card stack"><h3 style="font-size:1.25rem">Credit packs</h3>
+      ${s.packs.map((p,i)=>`<div class="grid2" style="grid-template-columns:1.2fr 1fr 1fr"><label class="f"><span>Name</span><input type="text" name="pn${i}" required value="${esc(p.name)}"></label><label class="f"><span>Credits</span><input type="number" name="pc${i}" min="1" required value="${p.credits}"></label><label class="f"><span>Price</span><input type="number" name="pp${i}" min="0" step="0.01" required value="${p.price}"></label></div>`).join('')}</div>
+    <div class="card stack"><h3 style="font-size:1.25rem">Feature prices, in credits</h3>
+      <div class="grid2">${FEATURES.map(f=>`<label class="f"><span>${esc(f.name)} <span class="muted" style="font-weight:400;display:inline">for ${f.unit}</span></span><input type="number" name="fp_${f.k}" min="0" required value="${s.prices[f.k]}"></label>`).join('')}</div></div>
+    <div><button class="btn">Save settings</button></div>
+  </form>
+  <div class="card stack" style="max-width:860px;margin-top:1.5rem"><h3 style="font-size:1.25rem">Data</h3><p class="muted small">Everything is stored in this browser under the key “${KEY}”. Export it before you move to a database.</p>
+    <div class="row wrap"><button class="btn ghost sm" onclick="downloadJson('stpora-backup.json',db)">Export all data</button><label class="btn ghost sm">Import a backup<input type="file" accept="application/json" hidden onchange="adImport(this)"></label><button class="btn danger sm" onclick="adReset()">Reset to demo data</button></div></div>`}
+function adSaveSettings(e){e.preventDefault();if(me().role!=='super')return false;const f=new FormData(e.target),s=db.settings;
+  s.currency=String(f.get('currency')).trim()||'R';s.dailyLikes=Math.max(1,+f.get('dailyLikes'));s.welcomeCredits=Math.max(0,+f.get('welcomeCredits'));s.trialDays=Math.max(0,+f.get('trialDays'));s.prices.premium7=Math.max(0,Math.trunc(+f.get('premium7')));s.prices.premium30=Math.max(0,Math.trunc(+f.get('premium30')));s.announcement=String(f.get('announcement')).trim();
+  s.packs.forEach((p,i)=>{p.name=String(f.get('pn'+i)).trim();p.credits=Math.max(1,Math.trunc(+f.get('pc'+i)));p.price=Math.max(0,+f.get('pp'+i))});
+  FEATURES.forEach(x=>s.prices[x.k]=Math.max(0,Math.trunc(+f.get('fp_'+x.k))));
+  log('Updated settings');save();render();toast('Settings saved.');return false}
+function adImport(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.users||!d.settings||!d.settings.prices)throw 0;const keep=me().id;db=d;db.session={userId:U(keep)?keep:null};save();render();toast('Backup imported.')}catch(e){toast('That file is not a STPORA backup.')}};r.readAsText(f)}
+function adReset(){modal(`<h2>Reset to demo data?</h2><p class="muted">Every account, match, message and transaction in this browser is replaced with the original sample data. You will be logged out.</p><div class="row" style="margin-top:1.25rem"><button class="btn danger" onclick="db=seed();save();closeModal();go('/login');toast('Demo data restored.')">Reset everything</button><button class="btn ghost" onclick="closeModal()">Cancel</button></div>`)}
+function adActivity(){return `<header><div><h1>Activity log</h1><p class="muted">Every moderation and settings change, newest first.</p></div></header>
+  ${db.audit.length?`<div class="tablewrap"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Account</th></tr></thead><tbody>${db.audit.map(a=>`<tr><td>${ago(a.at)}</td><td>${esc(a.actor)} <span class="muted small">${a.role==='super'?'super user':esc(a.role)}</span></td><td>${esc(a.action)}</td><td>${esc(a.target)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><h2>Nothing logged yet</h2><p class="muted">Suspend, verify or adjust an account and it appears here.</p></div>'}`}
+
+if(me()&&!location.hash)location.hash=isStaff(me())?'/admin/overview':'/app/discover';
+render();
+</script>
+</body>
+</html>
